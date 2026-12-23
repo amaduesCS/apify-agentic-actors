@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "ai-repo-mcp-security-scanner",
+  "title": "GitHub / MCP Tool & Skill Hygiene Auditor",
+  "description": "Defensive supply-chain hygiene auditor for public GitHub repositories, MCP manifests (mcp.json / agent-mcp.json), and AI agent skills (SKILL.md / package.json). Detects exposed secrets, unpinned remote scripts (curl|sh), dangerous shell/eval patterns, prompt-injection markers, excessive OAuth/filesystem permissions, and missing LICENSE/SECURITY.md with an explainable 0-100 hygieneScore.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

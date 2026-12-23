@@ -1,0 +1,63 @@
+{
+  "title": "GitHub / MCP Tool & Skill Hygiene Auditor Input",
+  "description": "Provide public GitHub repository URLs or direct SKILL.md / mcp.json / package.json URLs to run a read-only defensive supply-chain hygiene audit (zero authentication required).",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "targets": {
+      "title": "Target GitHub Repos or File URLs",
+      "type": "array",
+      "description": "List of public GitHub repository URLs (e.g. https://github.com/owner/repo) or direct SKILL.md / mcp.json / package.json URLs. Supports plain strings or Apify Request List objects { url }.",
+      "editor": "requestListSources",
+      "prefill": [
+        { "url": "https://github.com/Shah-Limon/vscode-secret-shield" },
+        { "url": "https://github.com/Shah-Limon/agentmesh-oaw-studio" }
+      ]
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Maximum number of target repositories/URLs audited concurrently.",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "maxFilesPerRepo": {
+      "title": "Max Files Scanned Per Repo",
+      "type": "integer",
+      "description": "Maximum number of high-signal files downloaded from raw.githubusercontent.com per repository.",
+      "default": 28,
+      "minimum": 5,
+      "maximum": 80
+    },
+    "requestTimeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-HTTP request timeout in milliseconds.",
+      "default": 10000,
+      "minimum": 1000,
+      "maximum": 60000
+    },
+    "includePii": {
+      "title": "Include PII Findings (Email / Phone / Internal IP)",
+      "type": "boolean",
+      "description": "Report Medium-severity PII patterns (emails, phone numbers, internal RFC1918 IPs) alongside Critical/High secrets.",
+      "default": false
+    },
+    "githubToken": {
+      "title": "Optional GitHub Token (Read-Only)",
+      "type": "string",
+      "description": "Optional public read-only GitHub token to increase GitHub REST API rate limits during large batch runs (leave empty for zero-auth public auditing).",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "userAgent": {
+      "title": "Custom User-Agent",
+      "type": "string",
+      "description": "User-Agent header sent during read-only public GitHub and raw file fetches.",
+      "editor": "textfield",
+      "default": "AIRepoMCPHygieneAuditor/1.0 (+https://apify.com)"
+    }
+  },
+  "required": ["targets"]
+}

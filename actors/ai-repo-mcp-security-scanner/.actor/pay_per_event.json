@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "primaryEvent": "repo-audited",
+  "events": {
+    "apify-actor-start": {
+      "eventTitle": "Actor start",
+      "eventDescription": "Flat initialization fee charged once when a hygiene audit run starts.",
+      "eventPriceUsd": 0.0005,
+      "isSynthetic": true
+    },
+    "repo-audited": {
+      "eventTitle": "Audited GitHub repo or skill/MCP URL",
+      "eventDescription": "Defensive supply-chain hygiene audit for one public GitHub repository or SKILL.md / mcp.json / package.json URL (exposed secrets, unpinned scripts, dangerous shell/eval, excessive permissions, LICENSE/SECURITY.md, 0-100 hygieneScore + remediation checklist).",
+      "eventPriceUsd": 0.006,
+      "isPrimary": true
+    }
+  },
+  "notes": "Configure matching event keys ('apify-actor-start' and 'repo-audited') in Apify Console -> Actor -> Publication -> Monetization -> Pay-per-event. Code calls Actor.pushData(record, 'repo-audited') for per-unit budget-safe charging."
+}

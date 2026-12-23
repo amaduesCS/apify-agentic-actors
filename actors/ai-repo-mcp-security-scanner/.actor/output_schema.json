@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "GitHub / MCP Tool & Skill Hygiene Audit Output",
+  "description": "Structured defensive supply-chain hygiene audit items and run summary.",
+  "type": "object",
+  "properties": {
+    "auditResults": {
+      "type": "string",
+      "title": "Hygiene Audit Dataset",
+      "description": "Apify Dataset containing one structured supply-chain hygiene audit record per audited repository or URL.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summaryReport": {
+      "type": "string",
+      "title": "Audit Summary Report",
+      "description": "Aggregated run summary stored in the default Key-Value Store under key OUTPUT.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

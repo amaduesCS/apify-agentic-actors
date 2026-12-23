@@ -1,0 +1,32 @@
+{
+  "name": "ai-repo-mcp-security-scanner",
+  "version": "1.0.0",
+  "description": "Defensive Apify Actor & standalone CLI auditing public GitHub repositories, MCP tool configs (mcp.json), and AI agent skills (SKILL.md / package.json) for exposed secrets, unpinned scripts, dangerous shell/eval, excessive permissions, and supply-chain governance.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "src/main.mjs",
+  "bin": {
+    "ai-repo-mcp-security-scanner": "src/main.mjs"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^4.0.0"
+  },
+  "keywords": [
+    "apify",
+    "actor",
+    "mcp",
+    "security",
+    "supply-chain",
+    "skill-md",
+    "secret-scanner",
+    "github-audit",
+    "ai-agent"
+  ],
+  "license": "MIT"
+}

@@ -40,6 +40,7 @@ Unlike Gumroad/Stripe-only marketplaces that block Mainland China individuals vi
 | :--- | :--- | :--- | :---: | :---: |
 | **Agentic Web & MCP Readiness Auditor** | `actors/agentic-web-mcp-auditor` | `domain-audited` | **`$0.005` / domain** (`$5 / 1,000 domains`) | `apify-actor-start`: `$0.0005` |
 | **Multi-Chain EVM Contract & Security Surface Scanner** | `actors/evm-contract-surface-scanner` | `contract-scanned` | **`$0.004` / contract** (`$4 / 1,000 contracts`) | `apify-actor-start`: `$0.0005` |
+| **GitHub / MCP Tool & Skill Hygiene Auditor** | `actors/ai-repo-mcp-security-scanner` | `repo-audited` | **`$0.006` / repo or URL** (`$6 / 1,000 targets`) | `apify-actor-start`: `$0.0005` |
 
 ---
 
@@ -76,6 +77,17 @@ node --test test/scanner.test.mjs
 apify push
 ```
 
+### Step C2: Push Actor #3 — GitHub / MCP Tool & Skill Hygiene Auditor
+```bash
+cd /Users/dustinstudio/Downloads/makefun/projects/apify-actors-passive/actors/ai-repo-mcp-security-scanner
+
+# Verify tests pass before pushing
+node --test test/scanner.test.mjs
+
+# Push to Apify Cloud
+apify push
+```
+
 ### Step D: Enable Pay-Per-Event Monetization in Apify Console
 For **each** pushed Actor:
 1. Open **Apify Console -> Actors -> `<actor-name>` -> Publication**.
@@ -87,6 +99,9 @@ For **each** pushed Actor:
    - Actor #2:
      - `apify-actor-start` -> `$0.0005` (Synthetic start event)
      - `contract-scanned` -> `$0.004` (**Mark as Primary Event**)
+   - Actor #3:
+     - `apify-actor-start` -> `$0.0005` (Synthetic start event)
+     - `repo-audited` -> `$0.006` (**Mark as Primary Event**)
 4. Run one smoke test on Apify Cloud using the prefilled `input_schema.json` defaults so the Store page automatically gets a live green **"Last run succeeded"** badge and sample dataset preview.
 5. Configure **Development -> Insights -> Payouts**: complete KYC and select **PayPal** (`$20` min) or **Bank Transfer (SWIFT)** (`$100` min).
 

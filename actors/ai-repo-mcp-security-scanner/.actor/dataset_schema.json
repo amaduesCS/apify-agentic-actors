@@ -1,0 +1,55 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "inputTarget": { "type": "string" },
+      "targetType": { "type": "string" },
+      "repository": { "type": ["string", "null"] },
+      "hygieneScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+      "grade": { "type": "string" },
+      "riskLevel": { "type": "string" },
+      "auditedAt": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "MCP & Repo Hygiene Overview",
+      "transformation": {
+        "fields": [
+          "inputTarget",
+          "targetType",
+          "hygieneScore",
+          "grade",
+          "riskLevel",
+          "summary.secretsCount",
+          "summary.unpinnedScriptsCount",
+          "summary.dangerousExecCount",
+          "summary.excessivePermissionsCount",
+          "summary.hasLicense",
+          "summary.hasSecurityPolicy",
+          "summary.filesScanned",
+          "auditedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "inputTarget": { "label": "Target Repo / URL", "format": "link" },
+          "targetType": { "label": "Type", "format": "text" },
+          "hygieneScore": { "label": "Hygiene Score (0-100)", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "riskLevel": { "label": "Risk Level", "format": "text" },
+          "summary.secretsCount": { "label": "Exposed Secrets", "format": "number" },
+          "summary.unpinnedScriptsCount": { "label": "Unpinned Scripts", "format": "number" },
+          "summary.dangerousExecCount": { "label": "Dangerous Shell/Eval", "format": "number" },
+          "summary.excessivePermissionsCount": { "label": "Excessive Perms", "format": "number" },
+          "summary.hasLicense": { "label": "LICENSE", "format": "boolean" },
+          "summary.hasSecurityPolicy": { "label": "SECURITY.md", "format": "boolean" },
+          "summary.filesScanned": { "label": "Files Scanned", "format": "number" },
+          "auditedAt": { "label": "Audited At", "format": "date" }
+        }
+      }
+    }
+  }
+}
