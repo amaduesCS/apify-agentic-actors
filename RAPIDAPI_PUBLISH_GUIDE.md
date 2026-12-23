@@ -17,11 +17,16 @@ This guide covers **1-click OpenAPI 3.1 import** of the **Agentic Web, EVM & MCP
 
 | Method | Path | Public Proxy Path (`ourano.us`) | Wraps Apify Actor | Direct x402 Price |
 | :---: | :--- | :--- | :--- | :---: |
-| `GET` | `/health` | `https://ourano.us/mcp?app=auditapi&p=/health` | Gateway telemetry | Free |
+| `GET` | `/health` | `https://ourano.us/mcp?app=auditapi&p=/health` | Gateway telemetry (v2.0.0) | Free |
 | `GET` | `/openapi.json` | `https://ourano.us/mcp?app=auditapi&p=/openapi.json` | OpenAPI 3.1 spec | Free |
+| `POST` | `/mcp` | `https://ourano.us/mcp?app=auditapi&p=/mcp` | Streamable-HTTP MCP Server (all 7 tools) | Tool price |
 | `POST` | `/v1/audit/agentic-web` | `https://ourano.us/mcp?app=auditapi&p=/v1/audit/agentic-web` | Actor #1 (`agentic-web-mcp-auditor`) | `$0.005` |
 | `POST` | `/v1/audit/evm-surface` | `https://ourano.us/mcp?app=auditapi&p=/v1/audit/evm-surface` | Actor #2 (`evm-contract-surface-scanner`) | `$0.004` |
 | `POST` | `/v1/audit/mcp-hygiene` | `https://ourano.us/mcp?app=auditapi&p=/v1/audit/mcp-hygiene` | Actor #3 (`ai-repo-mcp-security-scanner`) | `$0.006` |
+| `POST` | `/v1/redact/secrets` | `https://ourano.us/mcp?app=auditapi&p=/v1/redact/secrets` | Zero-log 12-rule SecretShield AI engine | `$0.002` |
+| `POST` | `/v1/audit/mcp-config` | `https://ourano.us/mcp?app=auditapi&p=/v1/audit/mcp-config` | 11-rule MCP001–MCP011 Guard + SARIF 2.1.0 | `$0.003` |
+| `POST` | `/v1/extract/markdown` | `https://ourano.us/mcp?app=auditapi&p=/v1/extract/markdown` | Actor #4 (`web-to-agent-markdown`) | `$0.010` |
+| `POST` | `/v1/erc8021/codec` | `https://ourano.us/mcp?app=auditapi&p=/v1/erc8021/codec` | Base ERC-8021 Schema `0x00`/`0x01` codec | `$0.001` |
 
 ---
 

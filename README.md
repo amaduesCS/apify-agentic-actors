@@ -1,27 +1,36 @@
-# Apify Store Passive-USD Actors & RapidAPI/x402 Gateway Suite (2026–2027)
+# Apify Store Passive-USD Actors & Enterprise Audit + MCP Gateway Suite (2026–2027)
 
-Three production-grade, zero-bloat **Node.js 22 ESM** Apify Actors designed for recurring **Pay-Per-Event (PPE)** USD monetization on the Apify Store—plus a live **RapidAPI / OpenAPI 3.1 / x402 USDC SaaS API Gateway** wrapping all three actors for single-call REST & AI-agent monetization.
+Four production-grade, zero-bloat **Node.js 22 ESM** Apify Actors designed for recurring **Pay-Per-Event (PPE)** USD monetization on the Apify Store—plus a live **7-Endpoint Enterprise REST API + Streamable-HTTP MCP Server (`POST /mcp`) + OpenAPI 3.1 + x402 USDC Gateway**.
 
-## Actors Included
+## Actors Included (4 Zero-Browser PPE Actors)
 
 | # | Actor Directory | Primary PPE Event | Price / Event | Target B2B / AI / Crypto Buyers |
 | :-: | :--- | :--- | :---: | :--- |
 | 1 | [actors/agentic-web-mcp-auditor](./actors/agentic-web-mcp-auditor) | `domain-audited` | `$0.005` | SEO/GEO agencies, AI agent directories, SaaS teams auditing AI Agent & MCP readiness (`llms.txt`, `/.well-known/*`, OAW MVP 0.3, `robots.txt` AI bots, OpenAPI, JSON-LD, CORS, `x402`) |
 | 2 | [actors/evm-contract-surface-scanner](./actors/evm-contract-surface-scanner) | `contract-scanned` | `$0.004` | Quant desks, wallet security teams, token listing & compliance analysts scanning EVM contracts across Ethereum, Base, Arbitrum, BSC, Optimism, and Polygon |
-| 3 | [actors/ai-repo-mcp-security-scanner](./actors/ai-repo-mcp-security-scanner) | `repo-audited` | `$0.006` | AI security teams, MCP registries, DevSecOps & enterprise buyers auditing public GitHub repos, `SKILL.md`, `mcp.json`, and `package.json` for exposed secrets, `curl\|sh` unpinned scripts, dangerous shell/eval patterns, excessive OAuth/filesystem permissions, and `LICENSE`/`SECURITY.md` hygiene |
+| 3 | [actors/ai-repo-mcp-security-scanner](./actors/ai-repo-mcp-security-scanner) | `repo-audited` | `$0.006` | AI security teams, MCP registries, DevSecOps & enterprise buyers auditing public GitHub repos, `SKILL.md`, `mcp.json`, and `package.json` for secrets, `curl\|sh`, shell/eval risks, permissions, and governance |
+| 4 | [actors/web-to-agent-markdown](./actors/web-to-agent-markdown) | `page-extracted` | `$0.010` (`+$0.005/start`) | RAG pipelines, AI coding agents, research copilots & MCP clients converting public HTML/JSON URLs (strict SSRF defense) into clean LLM-ready Markdown, character-offset Citation Anchors, OpenGraph/JSON-LD metadata, canonical links & token estimates |
 
-## Live Public API Gateway (`gateway/`)
+## Live Enterprise API & Streamable-HTTP MCP Gateway (`gateway/`)
 
-Wraps all 3 actors in a lightweight CPU-only Node.js 22 HTTP server (`< 60 MB` RAM) with:
-- Interactive Try-It Web Console: `GET /` (`https://ourano.us/mcp?app=auditapi`)
-- Health Check: `GET /health` (`https://ourano.us/mcp?app=auditapi&p=/health`)
-- 1-Click RapidAPI OpenAPI 3.1 Spec: `GET /openapi.json` (`https://ourano.us/mcp?app=auditapi&p=/openapi.json`)
-- Audit Endpoints: `POST /v1/audit/agentic-web`, `POST /v1/audit/evm-surface`, `POST /v1/audit/mcp-hygiene`
-- Monetization Rails: Rate-limited free evaluation tier + RapidAPI Proxy Secret (`X-RapidAPI-Proxy-Secret`) + Direct API Keys (`X-API-Key`) + Zero-KYC **x402 v2 Dual-Chain USDC** (`X-PAYMENT-TX` on Base Mainnet & Solana Mainnet)
+Lightweight CPU-only Node.js 22 HTTP server (`< 80 MB` RAM) live at **`https://ourano.us/mcp?app=auditapi`**:
+- **Interactive Try-It Web Console**: `GET /` (`https://ourano.us/mcp?app=auditapi`)
+- **Health Telemetry**: `GET /health` (`https://ourano.us/mcp?app=auditapi&p=/health`)
+- **1-Click RapidAPI OpenAPI 3.1 Spec**: `GET /openapi.json` (`https://ourano.us/mcp?app=auditapi&p=/openapi.json`)
+- **Streamable-HTTP JSON-RPC 2.0 MCP Server**: `POST /mcp` (`https://ourano.us/mcp?app=auditapi&p=/mcp`) — exposes all 7 tools (`audit_agentic_web`, `scan_evm_contract`, `audit_github_mcp_hygiene`, `redact_secrets`, `audit_mcp_config`, `extract_agent_markdown`, `erc8021_codec`)
+- **7 Paid Enterprise REST Endpoints**:
+  1. `POST /v1/audit/agentic-web` (`$0.005`) — Actor #1
+  2. `POST /v1/audit/evm-surface` (`$0.004`) — Actor #2
+  3. `POST /v1/audit/mcp-hygiene` (`$0.006`) — Actor #3
+  4. `POST /v1/redact/secrets` (`$0.002`) — Zero-log 12-rule SecretShield AI redactor (NEVER logs raw input)
+  5. `POST /v1/audit/mcp-config` (`$0.003`) — Instant CI/CD 11-rule `MCP001–MCP011` auditor + SARIF 2.1.0
+  6. `POST /v1/extract/markdown` (`$0.010`) — Actor #4 Web-to-Agent Citation JSON & Markdown Extractor
+  7. `POST /v1/erc8021/codec` (`$0.001`) — Base ERC-8021 Schema `0x00`/`0x01` Builder Code encoder & backwards decoder
+- **Monetization Rails**: Rate-limited free evaluation tier -> HTTP `402 PAYMENT-REQUIRED` (`x402` v2 Dual-Chain Base/Solana USDC) + `X-RapidAPI-Proxy-Secret` + Direct `X-API-Key` bypass.
 
 ## Launch & Mainland China Payout Guides
 
-- **Apify Store Launch & Payouts**: [APIFY_LAUNCH_GUIDE.md](./APIFY_LAUNCH_GUIDE.md) (80% creator share, PayPal `$20` / Wise `$20` / SWIFT `$100` — no Stripe-only wall)
+- **Apify Store Launch & Payouts**: [APIFY_LAUNCH_GUIDE.md](./APIFY_LAUNCH_GUIDE.md) (80% creator share, PayPal `$20` / Wise `$20` / SWIFT `$100` — zero Stripe Connect wall)
 - **RapidAPI Hub Publish & Payouts**: [RAPIDAPI_PUBLISH_GUIDE.md](./RAPIDAPI_PUBLISH_GUIDE.md) (OpenAPI 3.1 import + Mainland China PayPal/Payoneer payout setup + pricing tiers)
 
 ## Quick Verification (Zero Dependencies Needed Locally)
@@ -36,6 +45,9 @@ cd ../evm-contract-surface-scanner && node --test test/scanner.test.mjs
 # Actor #3 unit + mock + live GitHub repo tests
 cd ../ai-repo-mcp-security-scanner && node --test test/scanner.test.mjs
 
-# API Gateway unit + OpenAPI 3.1 + rate-limit + SSRF tests
+# Actor #4 unit + mock + live tests (devcrypto-hub + ourano.us/mcp)
+cd ../web-to-agent-markdown && node --test test/extractor.test.mjs
+
+# Enterprise API Gateway + Streamable-HTTP MCP Server tests
 cd ../../gateway && node --test test/gateway.test.mjs
 ```

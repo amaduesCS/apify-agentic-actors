@@ -1,0 +1,33 @@
+{
+  "name": "web-to-agent-markdown",
+  "version": "1.0.0",
+  "description": "Zero-browser Apify Actor & standalone CLI that converts public web pages and JSON endpoints into clean LLM-ready Markdown, character-offset Citation Anchors, OpenGraph/JSON-LD metadata, outbound canonical links, and exact token estimates.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "src/main.mjs",
+  "bin": {
+    "web-to-agent-markdown": "src/main.mjs"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^4.0.0"
+  },
+  "keywords": [
+    "apify",
+    "actor",
+    "markdown",
+    "llm",
+    "rag",
+    "citations",
+    "mcp",
+    "ai-agents",
+    "json-ld",
+    "web-extractor"
+  ],
+  "license": "MIT"
+}

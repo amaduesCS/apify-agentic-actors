@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "primaryEvent": "page-extracted",
+  "events": {
+    "apify-actor-start": {
+      "eventTitle": "Actor start",
+      "eventDescription": "Flat initialization fee charged once when a Web-to-Agent Markdown extraction run starts.",
+      "eventPriceUsd": 0.005,
+      "isSynthetic": true
+    },
+    "page-extracted": {
+      "eventTitle": "Extracted page (Markdown + Citation JSON)",
+      "eventDescription": "Full zero-browser extraction for one public URL: boilerplate stripping, clean LLM-ready Markdown, character-offset Citation Anchors, OpenGraph/JSON-LD metadata, outbound canonical links, and exact token estimate.",
+      "eventPriceUsd": 0.01,
+      "isPrimary": true
+    }
+  },
+  "notes": "Configure matching event keys ('apify-actor-start' = $0.005 synthetic and 'page-extracted' = $0.01 primary) in Apify Console -> Actor -> Publication -> Monetization -> Pay-per-event. 80% creator split disbursed via PayPal, Wise, or SWIFT wire. Code calls Actor.pushData(record, 'page-extracted') for budget-safe per-page charging."
+}

@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Web-to-Agent Citation JSON & Markdown Output",
+  "description": "Structured LLM-ready Markdown, character-offset Citation Anchors, OpenGraph/JSON-LD metadata, outbound canonical links, and token statistics per extracted URL.",
+  "type": "object",
+  "properties": {
+    "extractedPages": {
+      "type": "string",
+      "title": "Extracted Pages Dataset",
+      "description": "Apify Dataset containing one structured Markdown + Citation JSON record per extracted URL.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summaryReport": {
+      "type": "string",
+      "title": "Extraction Run Summary",
+      "description": "Aggregated run telemetry and PPE billing summary stored in the default Key-Value Store under key OUTPUT.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

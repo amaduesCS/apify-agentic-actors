@@ -1,0 +1,74 @@
+{
+  "title": "Web-to-Agent Citation JSON & Structured Markdown Extractor Input",
+  "description": "Provide one or more public HTTP(S) URLs to convert into clean LLM-ready Markdown with exact character-offset Citation Anchors, JSON-LD/OpenGraph metadata, outbound canonical links, and token budget estimates.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "List of public HTTP(S) URLs to extract (supports Apify Request List objects { url } or plain URL strings). Private/loopback/metadata IPs are strictly blocked.",
+      "editor": "requestListSources",
+      "prefill": [
+        { "url": "https://shah-limon.github.io/devcrypto-hub/" },
+        { "url": "https://ourano.us/mcp" }
+      ]
+    },
+    "maxTokens": {
+      "title": "Max Token Budget (0 = Unlimited)",
+      "type": "integer",
+      "description": "Optional token budget cap for the returned Markdown (truncates cleanly at semantic block boundaries while preserving exact citation offsets). Use 0 for unlimited.",
+      "default": 16000,
+      "minimum": 0,
+      "maximum": 200000
+    },
+    "stripBoilerplate": {
+      "title": "Strip HTML Boilerplate",
+      "type": "boolean",
+      "description": "Remove <script>, <style>, <noscript>, <svg>, <nav>, <footer>, and hidden chrome before Markdown conversion.",
+      "default": true
+    },
+    "includeCitations": {
+      "title": "Include Character-Offset Citation Anchors",
+      "type": "boolean",
+      "description": "Emit structured citation anchor records ([C1], [C2], ...) with exact startChar/endChar offsets matching the Markdown string.",
+      "default": true
+    },
+    "includeMetadata": {
+      "title": "Include OpenGraph & JSON-LD Metadata",
+      "type": "boolean",
+      "description": "Extract page title, description, canonical URL, OpenGraph (og:*), Twitter Cards, and JSON-LD Schema.org blocks.",
+      "default": true
+    },
+    "includeLinks": {
+      "title": "Include Outbound Canonical Links",
+      "type": "boolean",
+      "description": "Extract deduplicated, normalized outbound canonical HTTP(S) links (tracking params stripped).",
+      "default": true
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Maximum number of URLs fetched concurrently.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 30
+    },
+    "requestTimeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-URL HTTP fetch timeout in milliseconds.",
+      "default": 12000,
+      "minimum": 1000,
+      "maximum": 60000
+    },
+    "userAgent": {
+      "title": "Custom User-Agent",
+      "type": "string",
+      "description": "HTTP User-Agent header sent during read-only page extraction.",
+      "editor": "textfield",
+      "default": "WebToAgentMarkdown/1.0 (+https://apify.com)"
+    }
+  },
+  "required": ["startUrls"]
+}

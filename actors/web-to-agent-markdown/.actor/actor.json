@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "web-to-agent-markdown",
+  "title": "Web-to-Agent Citation JSON & Structured Markdown Extractor",
+  "description": "Zero-browser Pay-Per-Event Apify Actor that fetches public web pages and JSON endpoints (with strict SSRF protection), strips boilerplate (<script>, <style>, <nav>, <footer>), converts semantic HTML to clean LLM-ready Markdown, and outputs character-offset Citation Anchors, OpenGraph/JSON-LD metadata, outbound canonical links, and token estimates.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

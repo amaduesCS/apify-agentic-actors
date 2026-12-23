@@ -1,0 +1,51 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "inputUrl": { "type": "string" },
+      "finalUrl": { "type": "string" },
+      "canonicalUrl": { "type": "string" },
+      "title": { "type": "string" },
+      "contentType": { "type": "string" },
+      "markdown": { "type": "string" },
+      "citationCount": { "type": "integer", "minimum": 0 },
+      "tokenEstimate": { "type": "integer", "minimum": 0 },
+      "outboundLinkCount": { "type": "integer", "minimum": 0 },
+      "truncated": { "type": "boolean" },
+      "extractedAt": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Extracted Pages Overview",
+      "transformation": {
+        "fields": [
+          "inputUrl",
+          "title",
+          "contentType",
+          "tokenEstimate",
+          "citationCount",
+          "outboundLinkCount",
+          "stats.compressionRatio",
+          "truncated",
+          "extractedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "inputUrl": { "label": "Target URL", "format": "link" },
+          "title": { "label": "Title", "format": "text" },
+          "contentType": { "label": "Type", "format": "text" },
+          "tokenEstimate": { "label": "Tokens", "format": "number" },
+          "citationCount": { "label": "Citations", "format": "number" },
+          "outboundLinkCount": { "label": "Links", "format": "number" },
+          "stats.compressionRatio": { "label": "Compression", "format": "number" },
+          "truncated": { "label": "Truncated", "format": "boolean" },
+          "extractedAt": { "label": "Extracted At", "format": "date" }
+        }
+      }
+    }
+  }
+}
