@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "evm-contract-surface-scanner",
+  "title": "Multi-Chain EVM Contract & Security Surface Scanner",
+  "description": "Batch-scan EVM contract addresses across Ethereum, Base, Arbitrum, BSC, Optimism, Polygon (and BSC Testnet) via public or custom JSON-RPC: bytecode size, EIP-1967 / EIP-1822 / EIP-1167 proxy & implementation detection, PUSH-safe EVM opcode surface scan (DELEGATECALL, SELFDESTRUCT, CALLCODE, CREATE2, tx.origin), ERC-20 metadata & owner() probes, and objective surfaceRiskScore (0-100).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

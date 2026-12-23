@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Agentic Web & MCP Readiness Audit Output",
+  "description": "Structured per-domain AI Agent & MCP readiness audit items and run summary.",
+  "type": "object",
+  "properties": {
+    "auditResults": {
+      "type": "string",
+      "title": "Domain Audit Dataset",
+      "description": "Apify Dataset containing one structured readiness audit record per audited URL.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summaryReport": {
+      "type": "string",
+      "title": "Audit Summary Report",
+      "description": "Aggregated run summary stored in the default Key-Value Store under key OUTPUT.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

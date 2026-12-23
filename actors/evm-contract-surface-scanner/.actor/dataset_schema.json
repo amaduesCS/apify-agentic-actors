@@ -1,0 +1,60 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "address": { "type": "string" },
+      "chain": { "type": "string" },
+      "chainId": { "type": "integer" },
+      "isContract": { "type": "boolean" },
+      "bytecodeSize": { "type": "integer" },
+      "proxyType": { "type": "string" },
+      "implementationAddress": { "type": ["string", "null"] },
+      "hasDelegatecall": { "type": "boolean" },
+      "hasSelfdestruct": { "type": "boolean" },
+      "surfaceRiskScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+      "riskLevel": { "type": "string" },
+      "scannedAt": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Contract Surface Overview",
+      "transformation": {
+        "fields": [
+          "chain",
+          "address",
+          "isContract",
+          "bytecodeSize",
+          "proxyType",
+          "implementationAddress",
+          "hasDelegatecall",
+          "hasSelfdestruct",
+          "erc20.symbol",
+          "ownerAddress",
+          "surfaceRiskScore",
+          "riskLevel",
+          "scannedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "chain": { "label": "Chain", "format": "text" },
+          "address": { "label": "Address", "format": "text" },
+          "isContract": { "label": "Contract", "format": "boolean" },
+          "bytecodeSize": { "label": "Bytecode (B)", "format": "number" },
+          "proxyType": { "label": "Proxy Type", "format": "text" },
+          "implementationAddress": { "label": "Implementation", "format": "text" },
+          "hasDelegatecall": { "label": "DELEGATECALL", "format": "boolean" },
+          "hasSelfdestruct": { "label": "SELFDESTRUCT", "format": "boolean" },
+          "erc20.symbol": { "label": "Symbol", "format": "text" },
+          "ownerAddress": { "label": "Owner", "format": "text" },
+          "surfaceRiskScore": { "label": "Risk Score", "format": "number" },
+          "riskLevel": { "label": "Risk Level", "format": "text" },
+          "scannedAt": { "label": "Scanned At", "format": "date" }
+        }
+      }
+    }
+  }
+}

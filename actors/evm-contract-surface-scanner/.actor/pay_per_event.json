@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "primaryEvent": "contract-scanned",
+  "events": {
+    "apify-actor-start": {
+      "eventTitle": "Actor start",
+      "eventDescription": "Flat initialization fee charged once when a scan run starts.",
+      "eventPriceUsd": 0.0005,
+      "isSynthetic": true
+    },
+    "contract-scanned": {
+      "eventTitle": "Scanned contract",
+      "eventDescription": "Complete read-only multi-chain EVM contract surface scan (bytecode analysis, EIP-1967/1822/1167 proxy resolution, PUSH-safe opcode scan, ERC-20 & owner probes, and surfaceRiskScore).",
+      "eventPriceUsd": 0.004,
+      "isPrimary": true
+    }
+  },
+  "notes": "Configure matching event keys ('apify-actor-start' and 'contract-scanned') in Apify Console -> Actor -> Publication -> Monetization -> Pay-per-event. Code calls Actor.pushData(record, 'contract-scanned') for per-unit budget-safe charging."
+}

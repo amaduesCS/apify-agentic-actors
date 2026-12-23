@@ -1,0 +1,54 @@
+{
+  "title": "Agentic Web & MCP Readiness Auditor Input",
+  "description": "Provide one or more URLs or domains to audit for AI Agent, MCP, Open Agentic Web, robots.txt AI bots, OpenAPI, JSON-LD, CORS, and x402 readiness.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "List of target URLs or domains to audit (supports Apify Request List objects { url } or plain URL strings).",
+      "editor": "requestListSources",
+      "prefill": [
+        { "url": "https://ourano.us/mcp" },
+        { "url": "https://shah-limon.github.io/devcrypto-hub/agentmesh/" }
+      ]
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Maximum number of target domains audited concurrently.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "requestTimeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-probe HTTP request timeout in milliseconds.",
+      "default": 10000,
+      "minimum": 1000,
+      "maximum": 60000
+    },
+    "checkX402": {
+      "title": "Check x402 Payment Headers",
+      "type": "boolean",
+      "description": "Detect HTTP 402 Payment Required, PAYMENT-REQUIRED headers, and /.well-known/x402.json or MCP x402 catalogs.",
+      "default": true
+    },
+    "probeSubpath": {
+      "title": "Probe Subpath Manifests",
+      "type": "boolean",
+      "description": "When a URL points to a subpath (e.g. GitHub Pages /repo/app/), also probe manifests relative to that subpath in addition to origin root.",
+      "default": true
+    },
+    "userAgent": {
+      "title": "Custom User-Agent",
+      "type": "string",
+      "description": "User-Agent header sent during read-only metadata discovery probes.",
+      "editor": "textfield",
+      "default": "AgenticWebMCPAuditor/1.0 (+https://apify.com)"
+    }
+  },
+  "required": ["startUrls"]
+}

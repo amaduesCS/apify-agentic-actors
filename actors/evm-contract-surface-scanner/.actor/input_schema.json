@@ -1,0 +1,63 @@
+{
+  "title": "Multi-Chain EVM Contract & Security Surface Scanner Input",
+  "description": "Provide a list of EVM contract addresses across Ethereum, Base, Arbitrum, BSC, Optimism, Polygon, or BSC Testnet for read-only bytecode, proxy, ERC-20, and surface-risk analysis.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "targets": {
+      "title": "Target Contracts",
+      "type": "array",
+      "description": "Array of target objects ({ address, chain, rpcUrl? }) or plain hex addresses (which use defaultChain).",
+      "editor": "json",
+      "prefill": [
+        {
+          "address": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+          "chain": "bsc-testnet"
+        }
+      ]
+    },
+    "defaultChain": {
+      "title": "Default Chain",
+      "type": "string",
+      "description": "Fallback chain when a target entry omits `chain`.",
+      "enum": ["ethereum", "base", "arbitrum", "bsc", "bsc-testnet", "optimism", "polygon"],
+      "default": "ethereum"
+    },
+    "customRpcUrls": {
+      "title": "Custom RPC URLs by Chain",
+      "type": "object",
+      "description": "Optional map of chain name -> custom HTTPS RPC endpoint (e.g. { \"ethereum\": \"https://eth-mainnet.g.alchemy.com/v2/...\" }).",
+      "editor": "json",
+      "default": {}
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Maximum number of contract addresses scanned concurrently.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 30
+    },
+    "requestTimeoutMs": {
+      "title": "RPC Timeout (ms)",
+      "type": "integer",
+      "description": "Per-RPC call timeout in milliseconds.",
+      "default": 10000,
+      "minimum": 1000,
+      "maximum": 60000
+    },
+    "scanImplementation": {
+      "title": "Scan Proxy Implementation Bytecode",
+      "type": "boolean",
+      "description": "When an EIP-1967, EIP-1822, or EIP-1167 proxy is detected, also fetch and analyze the implementation contract's bytecode.",
+      "default": true
+    },
+    "probeErc20": {
+      "title": "Probe ERC-20 & Owner Metadata",
+      "type": "boolean",
+      "description": "Execute read-only eth_call probes for name(), symbol(), decimals(), totalSupply(), and owner().",
+      "default": true
+    }
+  },
+  "required": ["targets"]
+}

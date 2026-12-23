@@ -1,0 +1,32 @@
+{
+  "name": "agentic-web-mcp-auditor",
+  "version": "1.0.0",
+  "description": "Production Apify Actor & standalone CLI that batch-audits domains for AI Agent & MCP readiness (llms.txt, /.well-known/agent.json & mcp.json, Open Agentic Web MVP 0.3, robots.txt AI bots, OpenAPI, JSON-LD, CORS, x402).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "src/main.mjs",
+  "bin": {
+    "agentic-web-mcp-auditor": "src/main.mjs"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^4.0.0"
+  },
+  "keywords": [
+    "apify",
+    "actor",
+    "mcp",
+    "llms-txt",
+    "agentic-web",
+    "a2a",
+    "x402",
+    "ai-seo",
+    "robots-txt"
+  ],
+  "license": "MIT"
+}

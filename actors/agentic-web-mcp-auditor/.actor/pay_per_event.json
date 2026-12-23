@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "primaryEvent": "domain-audited",
+  "events": {
+    "apify-actor-start": {
+      "eventTitle": "Actor start",
+      "eventDescription": "Flat initialization fee charged once when an audit run starts.",
+      "eventPriceUsd": 0.0005,
+      "isSynthetic": true
+    },
+    "domain-audited": {
+      "eventTitle": "Audited domain",
+      "eventDescription": "Full Agentic Web & MCP readiness audit for one target URL/domain (probes llms.txt, well-known cards, OAW manifests, robots.txt AI policies, OpenAPI, JSON-LD, CORS, and x402).",
+      "eventPriceUsd": 0.005,
+      "isPrimary": true
+    }
+  },
+  "notes": "Configure matching event keys ('apify-actor-start' and 'domain-audited') in Apify Console -> Actor -> Publication -> Monetization -> Pay-per-event. Code calls Actor.pushData(record, 'domain-audited') for per-unit budget-safe charging."
+}

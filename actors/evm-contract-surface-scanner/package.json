@@ -1,0 +1,33 @@
+{
+  "name": "evm-contract-surface-scanner",
+  "version": "1.0.0",
+  "description": "Production Apify Actor & standalone CLI for multi-chain read-only EVM smart contract compliance & security surface scanning across Ethereum, Base, Arbitrum, BSC, Optimism, and Polygon.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "src/main.mjs",
+  "bin": {
+    "evm-contract-surface-scanner": "src/main.mjs"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^4.0.0"
+  },
+  "keywords": [
+    "apify",
+    "actor",
+    "evm",
+    "ethereum",
+    "base",
+    "arbitrum",
+    "bsc",
+    "eip-1967",
+    "eip-1167",
+    "smart-contract-compliance"
+  ],
+  "license": "MIT"
+}

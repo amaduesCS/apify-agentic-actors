@@ -1,0 +1,52 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "inputUrl": { "type": "string" },
+      "finalUrl": { "type": "string" },
+      "origin": { "type": "string" },
+      "agentReadinessScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+      "grade": { "type": "string" },
+      "auditedAt": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Agent Readiness Overview",
+      "transformation": {
+        "fields": [
+          "inputUrl",
+          "agentReadinessScore",
+          "grade",
+          "summary.hasLlmsTxt",
+          "summary.hasMcp",
+          "summary.hasAgentManifest",
+          "summary.hasOpenApi",
+          "summary.hasJsonLd",
+          "summary.hasCors",
+          "summary.hasX402",
+          "summary.allowedAiBots",
+          "auditedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "inputUrl": { "label": "Target URL", "format": "link" },
+          "agentReadinessScore": { "label": "Score (0-100)", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "summary.hasLlmsTxt": { "label": "llms.txt", "format": "boolean" },
+          "summary.hasMcp": { "label": "MCP", "format": "boolean" },
+          "summary.hasAgentManifest": { "label": "Agent Card", "format": "boolean" },
+          "summary.hasOpenApi": { "label": "OpenAPI", "format": "boolean" },
+          "summary.hasJsonLd": { "label": "JSON-LD", "format": "boolean" },
+          "summary.hasCors": { "label": "CORS", "format": "boolean" },
+          "summary.hasX402": { "label": "x402", "format": "boolean" },
+          "summary.allowedAiBots": { "label": "AI Bots Allowed", "format": "number" },
+          "auditedAt": { "label": "Audited At", "format": "date" }
+        }
+      }
+    }
+  }
+}

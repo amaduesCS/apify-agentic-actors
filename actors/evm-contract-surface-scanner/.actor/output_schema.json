@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "EVM Contract Security Surface Scan Output",
+  "description": "Structured per-contract EVM surface scan items and aggregated run summary.",
+  "type": "object",
+  "properties": {
+    "scanResults": {
+      "type": "string",
+      "title": "Contract Surface Dataset",
+      "description": "Apify Dataset containing one structured security surface record per scanned EVM address.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summaryReport": {
+      "type": "string",
+      "title": "Scan Summary Report",
+      "description": "Aggregated scan summary stored in the default Key-Value Store under key OUTPUT.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

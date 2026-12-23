@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "agentic-web-mcp-auditor",
+  "title": "Agentic Web & MCP Readiness Auditor",
+  "description": "Batch-audit domains for AI Agent & MCP readiness: /llms.txt, /llms-full.txt, /.well-known/agent.json, /.well-known/mcp.json, Open Agentic Web MVP 0.3 manifests, robots.txt AI crawler policies, OpenAPI/Swagger, JSON-LD, CORS, and x402 payment headers.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}
