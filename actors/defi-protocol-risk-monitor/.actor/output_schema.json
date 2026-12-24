@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "DeFi Protocol Risk & TVL Hygiene Report Output",
+  "description": "Institutional DeFi risk reports with current TVL, 7d/30d TVL change %, multi-chain HHI concentration, historical hack USD impact, audit status, optional EVM proxy/owner verification, and explainable protocolRiskScore (0-100, grade A+-F).",
+  "type": "object",
+  "properties": {
+    "protocolReports": {
+      "type": "string",
+      "title": "Protocol Risk Reports Dataset",
+      "description": "Apify Dataset containing one institutional DeFi protocol risk report per audited protocol slug.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summaryReport": {
+      "type": "string",
+      "title": "Audit Run Summary",
+      "description": "Aggregated batch telemetry and Pay-Per-Event billing summary stored in the default Key-Value Store under key OUTPUT.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

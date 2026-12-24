@@ -7,7 +7,7 @@
  *   GET  / (Try-It Console)
  *   GET  /openapi.json (OpenAPI 3.1.0)
  *   GET  /mcp (MCP Server Discovery Card)
- *   POST /mcp (Streamable-HTTP JSON-RPC 2.0 MCP Server — 7 tools)
+ *   POST /mcp (Streamable-HTTP JSON-RPC 2.0 MCP Server — 8 tools)
  *   POST /v1/audit/agentic-web    (Actor #1)
  *   POST /v1/audit/evm-surface    (Actor #2)
  *   POST /v1/audit/mcp-hygiene    (Actor #3)
@@ -15,6 +15,7 @@
  *   POST /v1/audit/mcp-config     (11-rule MCP001–MCP011 MCP Guard AI + SARIF 2.1.0)
  *   POST /v1/extract/markdown     (Actor #4: Web-to-Agent Citation JSON & Markdown)
  *   POST /v1/erc8021/codec        (Base ERC-8021 Schema 0x00/0x01 Builder Code codec)
+ *   POST /v1/audit/defi-protocol  (Actor #5: DeFi Protocol Risk & TVL Hygiene Monitor)
  *
  * ZERO-LOG GUARANTEE: Request payloads for `/v1/redact/secrets` and `redact_secrets`
  * are NEVER logged, printed, or persisted to disk.
@@ -27,6 +28,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { auditDomain } from '../actors/agentic-web-mcp-auditor/src/auditor.mjs';
 import { auditTarget } from '../actors/ai-repo-mcp-security-scanner/src/scanner.mjs';
+import { normalizeProtocolSlug } from '../actors/defi-protocol-risk-monitor/src/defillama.mjs';
+import { auditProtocol } from '../actors/defi-protocol-risk-monitor/src/monitor.mjs';
 import { scanContract } from '../actors/evm-contract-surface-scanner/src/scanner.mjs';
 import { extractPage } from '../actors/web-to-agent-markdown/src/extractor.mjs';
 import { validatePublicUrlSyntax } from '../actors/web-to-agent-markdown/src/ssrf.mjs';
@@ -43,6 +46,7 @@ const BASE_RPC = process.env.BASE_RPC_URL || 'https://mainnet.base.org';
 const SOLANA_RPC = process.env.SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com';
 const MAX_BODY_BYTES = 128 * 1024;
 const VALID_CHAINS = new Set(['ethereum', 'base', 'arbitrum', 'bsc', 'bsc-testnet', 'optimism', 'polygon']);
+const VALID_DEFI_EVM_CHAINS = new Set(['ethereum', 'base', 'arbitrum', 'bsc', 'optimism', 'polygon']);
 
 const AVAILABLE_ENDPOINTS = Object.freeze([
   'GET /',
@@ -57,6 +61,7 @@ const AVAILABLE_ENDPOINTS = Object.freeze([
   'POST /v1/audit/mcp-config',
   'POST /v1/extract/markdown',
   'POST /v1/erc8021/codec',
+  'POST /v1/audit/defi-protocol',
 ]);
 
 function readJsonBody(req, maxBytes = MAX_BODY_BYTES) {
@@ -325,6 +330,7 @@ export function createGatewayServer({
     scanContract: auditHandlers?.scanContract || scanContract,
     auditTarget: auditHandlers?.auditTarget || auditTarget,
     extractPage: auditHandlers?.extractPage || extractPage,
+    auditProtocol: auditHandlers?.auditProtocol || auditProtocol,
     redactSecrets: auditHandlers?.redactSecrets || redactSecretsZeroLog,
     auditMcpConfig: auditHandlers?.auditMcpConfig || auditMcpConfigContent,
     erc8021Codec: auditHandlers?.erc8021Codec || runErc8021Codec,
@@ -475,6 +481,31 @@ export function createGatewayServer({
       return handlers.erc8021Codec(body);
     }
 
+    if (toolName === 'audit_defi_protocol') {
+      const slug = normalizeProtocolSlug(String(body.slug || body.protocol || ''));
+      if (!slug) {
+        throw new Error('Provide a valid DeFiLlama protocol slug in slug (e.g. "aave", "uniswap", "lido")');
+      }
+      const contractAddress = body.contractAddress ? String(body.contractAddress).trim() : null;
+      if (contractAddress && !/^0x[a-fA-F0-9]{40}$/.test(contractAddress)) {
+        throw new Error('contractAddress must be a valid 42-char 0x EVM address');
+      }
+      const contractChain = body.contractChain ? String(body.contractChain).trim().toLowerCase() : null;
+      if (contractChain && !VALID_DEFI_EVM_CHAINS.has(contractChain)) {
+        throw new Error(`Unsupported contractChain "${contractChain}". Valid: ${[...VALID_DEFI_EVM_CHAINS].join(', ')}`);
+      }
+      const timeoutMs = Math.max(1000, Math.min(20_000, Number(body.requestTimeoutMs || 12_000)));
+      return handlers.auditProtocol(
+        { slug, contractAddress, contractChain },
+        {
+          checkOnChainContract: body.checkOnChainContract !== false,
+          includeHacksFeed: body.includeHacksFeed !== false,
+          enrichParentMetadata: body.enrichParentMetadata !== false,
+          requestTimeoutMs: timeoutMs,
+        },
+      );
+    }
+
     throw new Error(`Unknown tool: ${toolName}`);
   }
 
@@ -504,12 +535,13 @@ export function createGatewayServer({
       sendJson(res, 200, {
         status: 'ok',
         service: 'apify-agentic-audit-gateway',
-        version: '2.0.0',
+        version: '2.1.0',
         actors: [
           'agentic-web-mcp-auditor',
           'evm-contract-surface-scanner',
           'ai-repo-mcp-security-scanner',
           'web-to-agent-markdown',
+          'defi-protocol-risk-monitor',
         ],
         endpoints: AVAILABLE_ENDPOINTS,
         mcpTools: MCP_TOOLS.map((t) => t.name),
@@ -697,6 +729,25 @@ export function createGatewayServer({
         noStore: false,
         clientErrorOnThrow: true,
       },
+      '/v1/audit/defi-protocol': {
+        tool: 'audit_defi_protocol',
+        actor: 'defi-protocol-risk-monitor',
+        pricing: PRICING.defiProtocol,
+        validate(body) {
+          if (!normalizeProtocolSlug(String(body.slug || body.protocol || ''))) {
+            return 'Provide a valid DeFiLlama protocol slug in body.slug (e.g. "aave", "uniswap", "lido")';
+          }
+          if (body.contractAddress && !/^0x[a-fA-F0-9]{40}$/.test(String(body.contractAddress).trim())) {
+            return 'Provide a valid 42-char 0x EVM address in body.contractAddress';
+          }
+          if (body.contractChain && !VALID_DEFI_EVM_CHAINS.has(String(body.contractChain).trim().toLowerCase())) {
+            return `Unsupported contractChain "${body.contractChain}". Valid: ${[...VALID_DEFI_EVM_CHAINS].join(', ')}`;
+          }
+          return null;
+        },
+        failPrefix: 'DeFi protocol risk audit failed',
+        noStore: false,
+      },
     };
 
     if (req.method === 'POST' && Object.prototype.hasOwnProperty.call(REST_ROUTE_CONFIG, pathname)) {
@@ -764,7 +815,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const server = createGatewayServer();
   server.listen(PORT, HOST, () => {
     console.log(
-      `[${new Date().toISOString()}] Apify Agentic Audit + MCP API Gateway v2.0.0 listening on http://${HOST}:${PORT} (RSS=${(process.memoryUsage().rss / 1048576).toFixed(1)} MB)`,
+      `[${new Date().toISOString()}] Apify Agentic Audit + MCP API Gateway v2.1.0 listening on http://${HOST}:${PORT} (RSS=${(process.memoryUsage().rss / 1048576).toFixed(1)} MB)`,
     );
   });
 }

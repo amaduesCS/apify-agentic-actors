@@ -1,0 +1,66 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "slug": { "type": "string" },
+      "name": { "type": "string" },
+      "category": { "type": "string" },
+      "symbol": { "type": "string" },
+      "currentTvlUsd": { "type": "number" },
+      "tvlChange7dPct": { "type": "number" },
+      "tvlChange30dPct": { "type": "number" },
+      "chainConcentrationHhi": { "type": "number" },
+      "dominantChain": { "type": "string" },
+      "hackCount": { "type": "integer", "minimum": 0 },
+      "totalExploitUsd": { "type": "number" },
+      "auditStatus": { "type": "string" },
+      "protocolRiskScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+      "grade": { "type": "string" },
+      "riskLevel": { "type": "string" },
+      "auditedAt": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "DeFi Protocol Risk Overview",
+      "transformation": {
+        "fields": [
+          "slug",
+          "name",
+          "category",
+          "protocolRiskScore",
+          "grade",
+          "riskLevel",
+          "tvl.currentUsd",
+          "tvl.change7dPct",
+          "tvl.change30dPct",
+          "chainConcentration.hhi",
+          "hacks.count",
+          "hacks.totalExploitUsd",
+          "audits.status",
+          "auditedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "slug": { "label": "Slug", "format": "text" },
+          "name": { "label": "Protocol", "format": "text" },
+          "category": { "label": "Category", "format": "text" },
+          "protocolRiskScore": { "label": "Risk (0-100)", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "riskLevel": { "label": "Risk Level", "format": "text" },
+          "tvl.currentUsd": { "label": "TVL (USD)", "format": "number" },
+          "tvl.change7dPct": { "label": "7d %", "format": "number" },
+          "tvl.change30dPct": { "label": "30d %", "format": "number" },
+          "chainConcentration.hhi": { "label": "Chain HHI", "format": "number" },
+          "hacks.count": { "label": "Hacks", "format": "number" },
+          "hacks.totalExploitUsd": { "label": "Exploit USD", "format": "number" },
+          "audits.status": { "label": "Audits", "format": "text" },
+          "auditedAt": { "label": "Audited At", "format": "date" }
+        }
+      }
+    }
+  }
+}

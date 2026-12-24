@@ -1,0 +1,33 @@
+{
+  "name": "defi-protocol-risk-monitor",
+  "version": "1.0.0",
+  "description": "Zero-browser Apify Actor & standalone CLI for institutional DeFi protocol risk & TVL hygiene monitoring via DeFiLlama TVL/HHI/hacks APIs and optional live EVM RPC proxy/owner verification.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "src/main.mjs",
+  "bin": {
+    "defi-protocol-risk-monitor": "src/main.mjs"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^4.0.0"
+  },
+  "keywords": [
+    "apify",
+    "actor",
+    "defi",
+    "defillama",
+    "tvl",
+    "risk-scoring",
+    "hhi",
+    "crypto-compliance",
+    "evm",
+    "mcp"
+  ],
+  "license": "MIT"
+}

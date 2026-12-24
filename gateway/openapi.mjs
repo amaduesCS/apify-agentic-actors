@@ -6,6 +6,7 @@ export const PRICING = Object.freeze({
   auditMcpConfig: { usd: 0.003, microUsdc: 3000, eventName: 'mcp-config-audited' },
   extractMarkdown: { usd: 0.01, microUsdc: 10000, eventName: 'page-extracted' },
   erc8021Codec: { usd: 0.001, microUsdc: 1000, eventName: 'erc8021-coded' },
+  defiProtocol: { usd: 0.008, microUsdc: 8000, eventName: 'protocol-audited' },
 });
 
 export const X402_CONFIG = Object.freeze({
@@ -26,12 +27,12 @@ export function buildOpenApiSpec({
   return {
     openapi: '3.1.0',
     info: {
-      title: 'Enterprise Agentic Audit, Extraction & MCP Security API',
-      version: '2.0.0',
+      title: 'Enterprise Agentic Audit, Extraction, MCP Security & DeFi Risk API',
+      version: '2.1.0',
       summary:
-        '7-endpoint enterprise REST + Streamable-HTTP MCP Server wrapping 4 Apify Pay-Per-Event Actors + Zero-Log Secret Redactor, MCP Config SARIF Auditor & Base ERC-8021 Builder Code Codec.',
+        '8-endpoint enterprise REST + Streamable-HTTP MCP Server wrapping 5 Apify Pay-Per-Event Actors + Zero-Log Secret Redactor, MCP Config SARIF Auditor & Base ERC-8021 Builder Code Codec.',
       description: [
-        'Production zero-bloat REST API & Streamable-HTTP MCP Server (`POST /mcp`) exposing 7 defensive & agent-intelligence tools:',
+        'Production zero-bloat REST API & Streamable-HTTP MCP Server (`POST /mcp`) exposing 8 defensive & agent-intelligence tools:',
         '1. **Agentic Web & MCP Readiness Auditor** (`POST /v1/audit/agentic-web`) — audits `/llms.txt`, `/.well-known/mcp.json`, A2A `agent.json`, Open Agentic Web manifests, `robots.txt` AI crawler rules, OpenAPI, JSON-LD, CORS, and x402 headers (`$0.005/call`).',
         '2. **Multi-Chain EVM Contract Surface Scanner** (`POST /v1/audit/evm-surface`) — read-only bytecode & storage scan for EIP-1967/1822/1167 proxies, `DELEGATECALL`/`SELFDESTRUCT` opcodes, ERC-20 metadata, and `owner()` across 7 EVM chains (`$0.004/call`).',
         '3. **GitHub / MCP Tool & Skill Hygiene Auditor** (`POST /v1/audit/mcp-hygiene`) — audits public GitHub repos, `SKILL.md`, `mcp.json`, and `package.json` for secrets, `curl|sh` unpinned scripts, shell/eval risks, permissions, and governance (`$0.006/call`).',
@@ -39,7 +40,8 @@ export function buildOpenApiSpec({
         '5. **Instant CI/CD MCP Config & SKILL.md Auditor** (`POST /v1/audit/mcp-config`) — 11-rule `MCP001–MCP011` MCP Guard AI engine returning trustScore, grade, findings & SARIF 2.1.0 (`$0.003/call`).',
         '6. **Web-to-Agent Citation JSON & Structured Markdown Extractor** (`POST /v1/extract/markdown`) — Actor #4 zero-browser HTTP extractor converting any public URL into clean LLM-ready Markdown, character-offset Citation Anchors, OpenGraph/JSON-LD, outbound links & token estimates (`$0.010/call`).',
         '7. **Base ERC-8021 Builder Code Codec** (`POST /v1/erc8021/codec`) — Schema `0x00`/`0x01` calldata attribution encoder, backwards decoder, appender & stripper (`$0.001/call`).',
-        '8. **Streamable-HTTP MCP Server** (`POST /mcp`) — JSON-RPC 2.0 `initialize`, `tools/list`, `tools/call` exposing all 7 tools natively to Claude, Cursor, Codex & autonomous agents.',
+        '8. **DeFi Protocol Risk & TVL Hygiene Monitor** (`POST /v1/audit/defi-protocol`) — Actor #5 institutional DeFiLlama TVL/7d/30d/HHI/hacks/audits analyzer + optional live EVM RPC proxy/owner verification returning explainable `protocolRiskScore` (`0–100`, grade `A+`–`F`) (`$0.008/call`).',
+        '9. **Streamable-HTTP MCP Server** (`POST /mcp`) — JSON-RPC 2.0 `initialize`, `tools/list`, `tools/call` exposing all 8 tools natively to Claude, Cursor, Codex & autonomous agents.',
         '',
         `Public HTTPS Try-It Console & Proxy: ${publicProxyUrl}`,
         `Public Streamable-HTTP MCP Endpoint: ${publicProxyUrl}&p=/mcp`,
@@ -63,10 +65,10 @@ export function buildOpenApiSpec({
     ],
     tags: [
       { name: 'System', description: 'Gateway health & OpenAPI discovery' },
-      { name: 'MCP Server', description: 'Streamable-HTTP JSON-RPC 2.0 MCP Server (all 7 tools)' },
+      { name: 'MCP Server', description: 'Streamable-HTTP JSON-RPC 2.0 MCP Server (all 8 tools)' },
       { name: 'Agentic Web', description: 'AI Agent, llms.txt, MCP, Markdown extraction & x402 intelligence' },
       { name: 'AI Security', description: 'Zero-log secret redaction, MCP001–MCP011 config SARIF & repo supply-chain auditing' },
-      { name: 'Web3 Security', description: 'Multi-chain EVM contract surface scanning & Base ERC-8021 attribution codec' },
+      { name: 'Web3 Security', description: 'Multi-chain EVM contract surface scanning, DeFi protocol TVL/hack risk monitoring & Base ERC-8021 codec' },
     ],
     components: {
       securitySchemes: {
@@ -95,7 +97,7 @@ export function buildOpenApiSpec({
           properties: {
             status: { type: 'string', example: 'ok' },
             service: { type: 'string', example: 'apify-agentic-audit-gateway' },
-            version: { type: 'string', example: '2.0.0' },
+            version: { type: 'string', example: '2.1.0' },
             actors: { type: 'array', items: { type: 'string' } },
             endpoints: { type: 'array', items: { type: 'string' } },
             mcpTools: { type: 'array', items: { type: 'string' } },
@@ -255,6 +257,44 @@ export function buildOpenApiSpec({
             replaceExisting: { type: 'boolean', default: false },
           },
         },
+        DefiProtocolRequest: {
+          type: 'object',
+          required: ['slug'],
+          properties: {
+            slug: {
+              type: 'string',
+              description: 'DeFiLlama protocol slug (e.g. "aave", "uniswap", "lido", "curve-dex") or DeFiLlama protocol URL.',
+              example: 'aave',
+            },
+            contractAddress: {
+              type: 'string',
+              pattern: '^0x[a-fA-F0-9]{40}$',
+              description: 'Optional on-chain EVM contract address to verify for proxy/owner/SELFDESTRUCT opcodes.',
+            },
+            contractChain: {
+              type: 'string',
+              enum: ['ethereum', 'base', 'arbitrum', 'bsc', 'optimism', 'polygon'],
+              default: 'ethereum',
+              description: 'Optional EVM chain for contractAddress.',
+            },
+            checkOnChainContract: {
+              type: 'boolean',
+              default: true,
+              description: 'Probe either contractAddress or protocol published EVM address via live public RPC.',
+            },
+            includeHacksFeed: {
+              type: 'boolean',
+              default: true,
+              description: 'Cross-check DeFiLlama historical /hacks feed for exploit count and USD impact.',
+            },
+            enrichParentMetadata: {
+              type: 'boolean',
+              default: true,
+              description: 'Enrich parent protocols (e.g. aave, uniswap) with flagship child audit & category metadata.',
+            },
+            requestTimeoutMs: { type: 'integer', minimum: 1000, maximum: 20000, default: 12000 },
+          },
+        },
         McpJsonRpcRequest: {
           type: 'object',
           required: ['jsonrpc', 'method'],
@@ -306,7 +346,7 @@ export function buildOpenApiSpec({
         get: {
           tags: ['MCP Server'],
           operationId: 'getMcpDiscovery',
-          summary: 'Streamable-HTTP MCP server discovery metadata & 7-tool manifest',
+          summary: 'Streamable-HTTP MCP server discovery metadata & 8-tool manifest',
           responses: {
             200: {
               description: 'MCP server metadata & tool list',
@@ -317,7 +357,7 @@ export function buildOpenApiSpec({
         post: {
           tags: ['MCP Server'],
           operationId: 'invokeMcpJsonRpc',
-          summary: 'Streamable-HTTP JSON-RPC 2.0 MCP Server (initialize, tools/list, tools/call for all 7 tools)',
+          summary: 'Streamable-HTTP JSON-RPC 2.0 MCP Server (initialize, tools/list, tools/call for all 8 tools)',
           security: [{ RapidAPIKey: [] }, { ApiKeyAuth: [] }, { X402PaymentTx: [] }, {}],
           requestBody: {
             required: true,
@@ -462,6 +502,26 @@ export function buildOpenApiSpec({
               content: { 'application/json': { schema: { $ref: '#/components/schemas/AuditEnvelope' } } },
             },
             400: { description: 'Invalid codes, hex, or registry parameters', content: { 'application/json': { schema: { $ref: '#/components/schemas/ErrorResponse' } } } },
+            402: { description: 'Payment required (x402)', content: { 'application/json': { schema: { $ref: '#/components/schemas/ErrorResponse' } } } },
+          },
+        },
+      },
+      '/v1/audit/defi-protocol': {
+        post: {
+          tags: ['Web3 Security'],
+          operationId: 'auditDefiProtocol',
+          summary: 'Institutional DeFi protocol risk & TVL hygiene report via DeFiLlama + optional EVM RPC ($0.008)',
+          security: [{ RapidAPIKey: [] }, { ApiKeyAuth: [] }, { X402PaymentTx: [] }, {}],
+          requestBody: {
+            required: true,
+            content: { 'application/json': { schema: { $ref: '#/components/schemas/DefiProtocolRequest' } } },
+          },
+          responses: {
+            200: {
+              description: 'Institutional DeFi protocol risk report with TVL 7d/30d, multi-chain HHI, historical exploits, audit status, optional EVM proxy/owner scan & protocolRiskScore (0-100, grade A+-F)',
+              content: { 'application/json': { schema: { $ref: '#/components/schemas/AuditEnvelope' } } },
+            },
+            400: { description: 'Invalid protocol slug or contract address', content: { 'application/json': { schema: { $ref: '#/components/schemas/ErrorResponse' } } } },
             402: { description: 'Payment required (x402)', content: { 'application/json': { schema: { $ref: '#/components/schemas/ErrorResponse' } } } },
           },
         },

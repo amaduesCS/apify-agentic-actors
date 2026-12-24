@@ -1,0 +1,103 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.shah-limon/apify-agentic-actors",
+  "title": "Agentic Audit, Web-to-Markdown, MCP Security & DeFi Risk MCP Server",
+  "description": "8-tool AI Agent, MCP security, Web-to-Markdown, EVM & DeFi protocol risk audit MCP server.",
+  "version": "2.1.0",
+  "websiteUrl": "https://ourano.us/mcp?app=auditapi",
+  "repository": {
+    "url": "https://github.com/Shah-Limon/apify-agentic-actors",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ourano.us/mcp?app=auditapi&p=/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Optional direct SaaS API key to bypass the rate-limited free evaluation tier.",
+          "isRequired": false,
+          "isSecret": true,
+          "placeholder": "optional-api-key"
+        },
+        {
+          "name": "X-PAYMENT-TX",
+          "description": "Optional x402 USDC payment proof (Base Mainnet 0x tx hash or Solana Mainnet signature).",
+          "isRequired": false,
+          "isSecret": false,
+          "placeholder": "0x..."
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "license": "MIT",
+      "openapiUrl": "https://ourano.us/mcp?app=auditapi&p=/openapi.json",
+      "discoveryUrl": "https://ourano.us/mcp?app=auditapi&p=/mcp",
+      "healthUrl": "https://ourano.us/mcp?app=auditapi&p=/health",
+      "protocolVersions": [
+        "2025-06-18",
+        "2025-03-26",
+        "2024-11-05"
+      ],
+      "freeTier": "20 requests/hour per IP (zero API key required)",
+      "paymentRails": [
+        "x402 USDC (Base Mainnet & Solana Mainnet)",
+        "RapidAPI Hub",
+        "Direct X-API-Key"
+      ],
+      "tools": [
+        {
+          "name": "audit_agentic_web",
+          "restEndpoint": "POST /v1/audit/agentic-web",
+          "priceUsd": 0.005,
+          "description": "Audit any public URL/domain for AI Agent & MCP readiness (/llms.txt, /.well-known/mcp.json, A2A agent.json, robots.txt AI bots, OpenAPI, JSON-LD, CORS, x402)."
+        },
+        {
+          "name": "scan_evm_contract",
+          "restEndpoint": "POST /v1/audit/evm-surface",
+          "priceUsd": 0.004,
+          "description": "Read-only multi-chain EVM smart contract surface scanner (EIP-1967/1822/1167 proxies, DELEGATECALL/SELFDESTRUCT opcodes, ERC-20 metadata, owner()) across 7 EVM chains."
+        },
+        {
+          "name": "audit_github_mcp_hygiene",
+          "restEndpoint": "POST /v1/audit/mcp-hygiene",
+          "priceUsd": 0.006,
+          "description": "Defensive supply-chain hygiene auditor for public GitHub repos, SKILL.md, mcp.json, and package.json (secrets, curl|sh scripts, dangerous shell/eval, permissions, governance)."
+        },
+        {
+          "name": "redact_secrets",
+          "restEndpoint": "POST /v1/redact/secrets",
+          "priceUsd": 0.002,
+          "description": "Zero-log 12-rule SecretShield AI secret & PII redactor returning deterministic placeholders without ever storing or logging raw input."
+        },
+        {
+          "name": "audit_mcp_config",
+          "restEndpoint": "POST /v1/audit/mcp-config",
+          "priceUsd": 0.003,
+          "description": "Instant CI/CD mcp.json & SKILL.md security auditor (11-rule MCP001-MCP011) returning trustScore (0-100), grade, findings, and SARIF 2.1.0."
+        },
+        {
+          "name": "extract_agent_markdown",
+          "restEndpoint": "POST /v1/extract/markdown",
+          "priceUsd": 0.01,
+          "description": "Zero-browser Web-to-Agent extractor (SSRF protected) converting public HTML/JSON URLs into LLM-ready Markdown, character-offset Citation Anchors, OpenGraph/JSON-LD & token estimates."
+        },
+        {
+          "name": "erc8021_codec",
+          "restEndpoint": "POST /v1/erc8021/codec",
+          "priceUsd": 0.001,
+          "description": "Base ERC-8021 Builder Code calldata attribution encoder, backwards decoder, appender, and stripper (Schema 0x00 canonical & Schema 0x01 custom registry)."
+        },
+        {
+          "name": "audit_defi_protocol",
+          "restEndpoint": "POST /v1/audit/defi-protocol",
+          "priceUsd": 0.008,
+          "description": "Institutional DeFi Protocol Risk & TVL Hygiene auditor via live DeFiLlama TVL/hacks/HHI analytics plus optional on-chain EVM RPC proxy/owner verification."
+        }
+      ]
+    }
+  }
+}

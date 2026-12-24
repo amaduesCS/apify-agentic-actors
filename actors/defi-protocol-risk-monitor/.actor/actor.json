@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "defi-protocol-risk-monitor",
+  "title": "DeFi Protocol Risk & TVL Hygiene Monitor",
+  "description": "Zero-browser Pay-Per-Event Apify Actor that queries public DeFiLlama TVL, multi-chain breakdown, and historical exploit feeds plus optional live EVM RPC bytecode/storage probes to output an institutional DeFi Protocol Risk & TVL Hygiene Report with Herfindahl-Hirschman Index (HHI), 7d/30d TVL changes, hack USD impact, audit status, on-chain proxy/owner checks, and explainable protocolRiskScore (0-100, grade A+-F).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

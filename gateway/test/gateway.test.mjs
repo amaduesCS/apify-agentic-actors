@@ -35,6 +35,16 @@ test('Gateway serves /health, / console HTML, OpenAPI 3.1 /openapi.json, /mcp di
         citationCount: 1,
         tokenEstimate: 8,
       }),
+      auditProtocol: async ({ slug }) => ({
+        slug,
+        name: slug.toUpperCase(),
+        currentTvlUsd: 13_800_000_000,
+        chainConcentrationHhi: 7200,
+        hackCount: 0,
+        protocolRiskScore: 14,
+        grade: 'A',
+        riskLevel: 'low',
+      }),
     },
   });
 
@@ -44,26 +54,29 @@ test('Gateway serves /health, / console HTML, OpenAPI 3.1 /openapi.json, /mcp di
     assert.equal(healthRes.status, 200);
     const health = await healthRes.json();
     assert.equal(health.status, 'ok');
-    assert.equal(health.version, '2.0.0');
-    assert.equal(health.actors.length, 4);
-    assert.equal(health.mcpTools.length, 7);
+    assert.equal(health.version, '2.1.0');
+    assert.equal(health.actors.length, 5);
+    assert.equal(health.mcpTools.length, 8);
 
-    // 2. Web console
+    // 2. Web console (9 tabs)
     const htmlRes = await fetch(`${baseUrl}/`);
     assert.equal(htmlRes.status, 200);
     const html = await htmlRes.text();
-    assert.match(html, /Agentic Audit API Gateway v2\.0/);
+    assert.match(html, /Agentic Audit API Gateway v2\.1/);
     assert.match(html, /\/v1\/redact\/secrets/);
     assert.match(html, /\/v1\/audit\/mcp-config/);
     assert.match(html, /\/v1\/extract\/markdown/);
     assert.match(html, /\/v1\/erc8021\/codec/);
+    assert.match(html, /\/v1\/audit\/defi-protocol/);
+    assert.equal((html.match(/class="tab(?:\s+active)?"/g) || []).length, 9);
 
-    // 3. Valid OpenAPI 3.1.0 spec with all 7 REST routes + /mcp + /health
+    // 3. Valid OpenAPI 3.1.0 spec with all 8 REST routes + /mcp + /health (10 paths)
     const oaRes = await fetch(`${baseUrl}/openapi.json`);
     assert.equal(oaRes.status, 200);
     const oa = await oaRes.json();
     assert.equal(oa.openapi, '3.1.0');
-    assert.equal(oa.info.version, '2.0.0');
+    assert.equal(oa.info.version, '2.1.0');
+    assert.equal(Object.keys(oa.paths).length, 10);
     for (const p of [
       '/v1/audit/agentic-web',
       '/v1/audit/evm-surface',
@@ -72,6 +85,7 @@ test('Gateway serves /health, / console HTML, OpenAPI 3.1 /openapi.json, /mcp di
       '/v1/audit/mcp-config',
       '/v1/extract/markdown',
       '/v1/erc8021/codec',
+      '/v1/audit/defi-protocol',
       '/mcp',
     ]) {
       assert.ok(oa.paths[p]?.post, `OpenAPI missing POST ${p}`);
@@ -84,7 +98,7 @@ test('Gateway serves /health, / console HTML, OpenAPI 3.1 /openapi.json, /mcp di
     const mcpCardRes = await fetch(`${baseUrl}/mcp`);
     assert.equal(mcpCardRes.status, 200);
     const mcpCard = await mcpCardRes.json();
-    assert.equal(mcpCard.tools.length, 7);
+    assert.equal(mcpCard.tools.length, 8);
 
     // 5. SSRF blocked across all URL-fetching endpoints
     for (const ep of ['/v1/audit/agentic-web', '/v1/audit/mcp-hygiene', '/v1/extract/markdown']) {
@@ -140,7 +154,7 @@ test('Gateway serves /health, / console HTML, OpenAPI 3.1 /openapi.json, /mcp di
     });
     assert.equal(mcpListAfterQuota.status, 200);
     const listJson = await mcpListAfterQuota.json();
-    assert.equal(listJson.result.tools.length, 7);
+    assert.equal(listJson.result.tools.length, 8);
 
     // MCP tools/call hits HTTP 402 x402 gate when free quota exhausted
     const mcpCall402 = await fetch(`${baseUrl}/mcp`, {
@@ -172,6 +186,26 @@ test('Gateway serves /health, / console HTML, OpenAPI 3.1 /openapi.json, /mcp di
     });
     assert.equal(rRapid.status, 200);
     assert.equal((await rRapid.json()).tier, 'rapidapi');
+
+    // 8. POST /v1/audit/defi-protocol validation & execution
+    const badDefi = await fetch(`${baseUrl}/v1/audit/defi-protocol`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-API-Key': 'demo-valid-key-123' },
+      body: JSON.stringify({ slug: '../etc/passwd' }),
+    });
+    assert.equal(badDefi.status, 400);
+
+    const okDefi = await fetch(`${baseUrl}/v1/audit/defi-protocol`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-API-Key': 'demo-valid-key-123' },
+      body: JSON.stringify({ slug: 'aave' }),
+    });
+    assert.equal(okDefi.status, 200);
+    const defiJson = await okDefi.json();
+    assert.equal(defiJson.actor, 'defi-protocol-risk-monitor');
+    assert.equal(defiJson.priceUsd, 0.008);
+    assert.equal(defiJson.result.slug, 'aave');
+    assert.equal(defiJson.result.grade, 'A');
   } finally {
     await new Promise((r) => server.close(r));
     await rm(tmpData, { recursive: true, force: true });
@@ -195,6 +229,16 @@ test('Real engines: /v1/redact/secrets (zero-log), /v1/audit/mcp-config (MCP001-
         citations: [{ id: 'C1', startChar: 0, endChar: 11, text: '# Extracted' }],
         citationCount: 1,
         tokenEstimate: 6,
+      }),
+      auditProtocol: async ({ slug }) => ({
+        slug,
+        name: 'Aave',
+        currentTvlUsd: 13_800_000_000,
+        chainConcentrationHhi: 7250,
+        hackCount: 1,
+        protocolRiskScore: 18,
+        grade: 'A',
+        riskLevel: 'low',
       }),
     },
   });
@@ -369,9 +413,10 @@ test('Real engines: /v1/redact/secrets (zero-log), /v1/audit/mcp-config (MCP001-
       'audit_mcp_config',
       'extract_agent_markdown',
       'erc8021_codec',
+      'audit_defi_protocol',
     ]);
 
-    // Invoke all 7 tools over POST /mcp tools/call
+    // Invoke all 8 tools over POST /mcp tools/call
     const mcpToolInvocations = [
       { name: 'audit_agentic_web', arguments: { url: 'https://ourano.us/mcp' } },
       { name: 'scan_evm_contract', arguments: { chain: 'bsc-testnet', address: '0xbD875FBC6048461f703691793049Da082CeF9e78' } },
@@ -380,6 +425,7 @@ test('Real engines: /v1/redact/secrets (zero-log), /v1/audit/mcp-config (MCP001-
       { name: 'audit_mcp_config', arguments: { filename: 'mcp.json', content: riskyMcpJson } },
       { name: 'extract_agent_markdown', arguments: { url: 'https://shah-limon.github.io/devcrypto-hub/' } },
       { name: 'erc8021_codec', arguments: { action: 'encode', codes: ['bc_base8021'] } },
+      { name: 'audit_defi_protocol', arguments: { slug: 'aave' } },
     ];
 
     for (let i = 0; i < mcpToolInvocations.length; i++) {

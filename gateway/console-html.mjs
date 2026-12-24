@@ -6,7 +6,7 @@ export function renderConsoleHtml({ freeLimitPerHour = 12 } = {}) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Enterprise Agentic Audit, Extraction &amp; MCP Gateway v2.0</title>
+  <title>Enterprise Agentic Audit, Extraction, DeFi Risk &amp; MCP Gateway v2.1</title>
   <style>
     :root {
       --bg: #0b1020;
@@ -56,8 +56,9 @@ export function renderConsoleHtml({ freeLimitPerHour = 12 } = {}) {
     .card {
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
     }
-    .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 14px; }
-    @media (max-width: 560px) { .tabs { grid-template-columns: 1fr; } }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 14px; }
+    @media (max-width: 720px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .tabs { grid-template-columns: 1fr; } }
     .tab {
       cursor: pointer; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border);
       background: var(--panel-alt); color: var(--muted); font-weight: 600;
@@ -101,11 +102,11 @@ export function renderConsoleHtml({ freeLimitPerHour = 12 } = {}) {
   <div class="wrap">
     <header>
       <div>
-        <h1>Agentic Audit API Gateway v2.0</h1>
+        <h1>Agentic Audit API Gateway v2.1</h1>
         <p class="sub">
-          7-Endpoint Enterprise REST API + Streamable-HTTP MCP Server (<code>POST /mcp</code>) wrapping
-          4 Apify Pay-Per-Event Actors, Zero-Log SecretShield Redaction, MCP001–MCP011 SARIF Auditing,
-          and Base ERC-8021 Builder Code Attribution.
+          8-Endpoint Enterprise REST API + Streamable-HTTP MCP Server (<code>POST /mcp</code>) wrapping
+          5 Apify Pay-Per-Event Actors, DeFi Protocol TVL/Hack Risk Monitoring, Zero-Log SecretShield Redaction,
+          MCP001–MCP011 SARIF Auditing, and Base ERC-8021 Builder Code Attribution.
         </p>
       </div>
       <div class="links">
@@ -119,6 +120,7 @@ export function renderConsoleHtml({ freeLimitPerHour = 12 } = {}) {
     <div class="pills">
       <span class="pill green">Free Demo: ${freeLimitPerHour} req/hr per IP</span>
       <span class="pill">Markdown: $${PRICING.extractMarkdown.usd}</span>
+      <span class="pill">DeFi Risk: $${PRICING.defiProtocol.usd}</span>
       <span class="pill">MCP Hygiene: $${PRICING.mcpHygiene.usd}</span>
       <span class="pill">Agentic Web: $${PRICING.agenticWeb.usd}</span>
       <span class="pill">EVM Surface: $${PRICING.evmSurface.usd}</span>
@@ -130,42 +132,80 @@ export function renderConsoleHtml({ freeLimitPerHour = 12 } = {}) {
     <div class="grid">
       <div class="card">
         <div class="tabs">
-          <button class="tab active" data-tab="extract-markdown" type="button">
-            1. Web-to-Agent Markdown (Actor #4)
+          <button class="tab active" data-tab="defi-protocol" type="button">
+            1. DeFi Protocol Risk (Actor #5)
+            <small>POST /v1/audit/defi-protocol</small>
+          </button>
+          <button class="tab" data-tab="extract-markdown" type="button">
+            2. Web-to-Agent Markdown (Actor #4)
             <small>POST /v1/extract/markdown</small>
           </button>
           <button class="tab" data-tab="redact-secrets" type="button">
-            2. Zero-Log Secret Redactor
+            3. Zero-Log Secret Redactor
             <small>POST /v1/redact/secrets</small>
           </button>
           <button class="tab" data-tab="audit-mcp-config" type="button">
-            3. CI/CD MCP Config &amp; SKILL.md SARIF
+            4. CI/CD MCP Config SARIF
             <small>POST /v1/audit/mcp-config</small>
           </button>
           <button class="tab" data-tab="erc8021-codec" type="button">
-            4. Base ERC-8021 Builder Codec
+            5. Base ERC-8021 Builder Codec
             <small>POST /v1/erc8021/codec</small>
           </button>
           <button class="tab" data-tab="agentic-web" type="button">
-            5. Agentic Web &amp; MCP Auditor (Actor #1)
+            6. Agentic Web Auditor (Actor #1)
             <small>POST /v1/audit/agentic-web</small>
           </button>
           <button class="tab" data-tab="evm-surface" type="button">
-            6. EVM Contract Surface (Actor #2)
+            7. EVM Contract Surface (Actor #2)
             <small>POST /v1/audit/evm-surface</small>
           </button>
           <button class="tab" data-tab="mcp-hygiene" type="button">
-            7. GitHub / MCP Hygiene (Actor #3)
+            8. GitHub / MCP Hygiene (Actor #3)
             <small>POST /v1/audit/mcp-hygiene</small>
           </button>
           <button class="tab" data-tab="mcp-rpc" type="button">
-            8. Streamable-HTTP MCP Server (7 Tools)
+            9. Streamable-HTTP MCP (8 Tools)
             <small>POST /mcp (JSON-RPC 2.0)</small>
           </button>
         </div>
 
         <form id="audit-form">
-          <div id="fields-extract-markdown">
+          <div id="fields-defi-protocol">
+            <div class="row">
+              <div>
+                <label for="defi-slug">DeFiLlama Protocol Slug</label>
+                <input id="defi-slug" type="text" value="aave" placeholder="aave, uniswap, lido, curve-dex" />
+              </div>
+              <div>
+                <label for="defi-evm">On-Chain EVM Proxy/Owner Check</label>
+                <select id="defi-evm">
+                  <option value="true" selected>true (DeFiLlama + EVM RPC)</option>
+                  <option value="false">false (DeFiLlama only)</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="defi-addr">Optional Override Contract (0x...)</label>
+                <input id="defi-addr" type="text" placeholder="Auto-uses protocol token address if empty" />
+              </div>
+              <div>
+                <label for="defi-chain">Optional Override Chain</label>
+                <select id="defi-chain">
+                  <option value="" selected>auto (from DeFiLlama)</option>
+                  <option value="ethereum">ethereum</option>
+                  <option value="base">base</option>
+                  <option value="arbitrum">arbitrum</option>
+                  <option value="bsc">bsc</option>
+                  <option value="optimism">optimism</option>
+                  <option value="polygon">polygon</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="fields-extract-markdown" style="display:none">
             <label for="md-url">Public URL to Convert into LLM Markdown + Citations</label>
             <input id="md-url" type="text" value="https://shah-limon.github.io/devcrypto-hub/" />
             <div class="row">
@@ -318,9 +358,9 @@ export function renderConsoleHtml({ freeLimitPerHour = 12 } = {}) {
           <div id="fields-mcp-rpc" style="display:none">
             <label for="rpc-method">JSON-RPC 2.0 Method</label>
             <select id="rpc-method">
-              <option value="tools/list" selected>tools/list (Free — Lists All 7 MCP Tools)</option>
+              <option value="tools/list" selected>tools/list (Free — Lists All 8 MCP Tools)</option>
               <option value="initialize">initialize (Negotiate Protocol 2025-06-18)</option>
-              <option value="tools/call">tools/call (Invoke erc8021_codec)</option>
+              <option value="tools/call">tools/call (Invoke audit_defi_protocol on aave)</option>
             </select>
           </div>
 
@@ -350,14 +390,14 @@ export function renderConsoleHtml({ freeLimitPerHour = 12 } = {}) {
           <div class="kpi"><div class="k">Status / Grade</div><div class="v" id="kpi-grade">--</div></div>
           <div class="kpi"><div class="k">Latency</div><div class="v" id="kpi-ms">--</div></div>
         </div>
-        <pre id="result-json">{ "hint": "Click 'Run Live Request' to test any of the 7 Enterprise API endpoints or the live Streamable-HTTP MCP Server." }</pre>
+        <pre id="result-json">{ "hint": "Click 'Run Live Request' to test any of the 8 Enterprise API endpoints or the live 8-tool Streamable-HTTP MCP Server." }</pre>
       </div>
     </div>
 
     <div class="meta-grid">
       <div class="meta-card">
         <h3>Streamable-HTTP MCP Endpoint</h3>
-        Point Claude Desktop, Cursor, or Codex directly to <code>https://ourano.us/mcp?app=auditapi&amp;p=/mcp</code> for instant access to all 7 tools.
+        Point Claude Desktop, Cursor, or Codex directly to <code>https://ourano.us/mcp?app=auditapi&amp;p=/mcp</code> for instant access to all 8 tools.
       </div>
       <div class="meta-card">
         <h3>Zero-KYC x402 USDC Rails</h3>
@@ -365,8 +405,8 @@ export function renderConsoleHtml({ freeLimitPerHour = 12 } = {}) {
         Solana Mainnet USDC: <code>${X402_CONFIG.solanaRecipient}</code>
       </div>
       <div class="meta-card">
-        <h3>4 Apify PPE Actors + RapidAPI</h3>
-        Import <code>/openapi.json</code> into RapidAPI Studio or batch-run all 4 zero-browser Node 22 Actors on Apify Store (PayPal / Wise / SWIFT payouts).
+        <h3>5 Apify PPE Actors + RapidAPI</h3>
+        Import <code>/openapi.json</code> into RapidAPI Studio or batch-run all 5 zero-browser Node 22 Actors on Apify Store (PayPal / Wise / SWIFT payouts).
       </div>
     </div>
   </div>
@@ -382,9 +422,10 @@ export function renderConsoleHtml({ freeLimitPerHour = 12 } = {}) {
       document.getElementById('link-mcp').href = apiUrl('/mcp');
       document.getElementById('link-health').href = apiUrl('/health');
 
-      let activeTab = 'extract-markdown';
+      let activeTab = 'defi-protocol';
       const tabs = document.querySelectorAll('.tab');
       const panels = {
+        'defi-protocol': document.getElementById('fields-defi-protocol'),
         'extract-markdown': document.getElementById('fields-extract-markdown'),
         'redact-secrets': document.getElementById('fields-redact-secrets'),
         'audit-mcp-config': document.getElementById('fields-audit-mcp-config'),
@@ -396,6 +437,17 @@ export function renderConsoleHtml({ freeLimitPerHour = 12 } = {}) {
       };
 
       function getRequestSpec() {
+        if (activeTab === 'defi-protocol') {
+          const body = {
+            slug: document.getElementById('defi-slug').value.trim(),
+            checkOnChainContract: document.getElementById('defi-evm').value === 'true',
+          };
+          const addr = document.getElementById('defi-addr').value.trim();
+          const chain = document.getElementById('defi-chain').value;
+          if (addr) body.contractAddress = addr;
+          if (chain) body.contractChain = chain;
+          return { path: '/v1/audit/defi-protocol', body };
+        }
         if (activeTab === 'extract-markdown') {
           return {
             path: '/v1/extract/markdown',
@@ -477,7 +529,7 @@ export function renderConsoleHtml({ freeLimitPerHour = 12 } = {}) {
                 jsonrpc: '2.0',
                 id: 2,
                 method: 'tools/call',
-                params: { name: 'erc8021_codec', arguments: { action: 'encode', codes: ['bc_base8021'] } },
+                params: { name: 'audit_defi_protocol', arguments: { slug: 'aave' } },
               },
             };
           }
@@ -544,7 +596,8 @@ export function renderConsoleHtml({ freeLimitPerHour = 12 } = {}) {
           const r = data.result || {};
           let scoreText = 'HTTP ' + resp.status;
           let gradeText = 'HTTP ' + resp.status;
-          if (r.trustScore !== undefined) { scoreText = r.trustScore + '/100'; gradeText = r.grade; }
+          if (r.protocolRiskScore !== undefined) { scoreText = r.protocolRiskScore + '/100'; gradeText = r.grade; }
+          else if (r.trustScore !== undefined) { scoreText = r.trustScore + '/100'; gradeText = r.grade; }
           else if (r.hygieneScore !== undefined) { scoreText = r.hygieneScore + '/100'; gradeText = r.grade; }
           else if (r.agentReadinessScore !== undefined) { scoreText = r.agentReadinessScore + '/100'; gradeText = r.grade; }
           else if (r.surfaceRiskScore !== undefined) { scoreText = r.surfaceRiskScore + '/100'; gradeText = r.riskLevel; }

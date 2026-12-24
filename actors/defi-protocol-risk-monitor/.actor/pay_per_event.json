@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "primaryEvent": "protocol-audited",
+  "events": {
+    "apify-actor-start": {
+      "eventTitle": "Actor start",
+      "eventDescription": "Lightweight synthetic initialization fee charged once per DeFi Protocol Risk Monitor run.",
+      "eventPriceUsd": 0.0005,
+      "isSynthetic": true
+    },
+    "protocol-audited": {
+      "eventTitle": "Protocol risk report audited",
+      "eventDescription": "Full institutional DeFi protocol risk & TVL hygiene report (DeFiLlama TVL/7d/30d/HHI/hacks/audits + optional live EVM RPC proxy/owner scan + explainable 0-100 risk score and grade A+-F).",
+      "eventPriceUsd": 0.008,
+      "isPrimary": true
+    }
+  },
+  "notes": "Configure matching event keys ('apify-actor-start' = $0.0005 synthetic and 'protocol-audited' = $0.008 primary) in Apify Console -> Actor -> Publication -> Monetization -> Pay-per-event. 80% creator split disbursed via PayPal, Wise, or SWIFT wire. Code calls Actor.pushData(record, 'protocol-audited') for budget-safe per-protocol charging."
+}

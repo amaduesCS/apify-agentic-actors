@@ -1,0 +1,54 @@
+{
+  "title": "DeFi Protocol Risk & TVL Hygiene Monitor Input",
+  "description": "Provide one or more DeFiLlama protocol slugs (e.g. aave, uniswap, lido, curve-dex) or objects with optional contractAddress & contractChain for live EVM proxy/owner verification.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "protocols": {
+      "title": "Protocols to Audit",
+      "type": "array",
+      "description": "List of DeFiLlama protocol slugs (strings like \"aave\") or objects { slug, contractAddress?, contractChain? }.",
+      "editor": "json",
+      "prefill": [
+        "aave",
+        "uniswap",
+        "lido"
+      ]
+    },
+    "checkOnChainContract": {
+      "title": "Run Live On-Chain EVM Proxy/Owner Check",
+      "type": "boolean",
+      "description": "When true, probes either the caller-supplied contractAddress or the protocol's published EVM token/contract address via public EVM RPC for EIP-1967/1822/1167 proxies, SELFDESTRUCT/DELEGATECALL opcodes, and owner()/proxyAdmin.",
+      "default": true
+    },
+    "includeHacksFeed": {
+      "title": "Cross-Check DeFiLlama Historical Hacks Feed",
+      "type": "boolean",
+      "description": "Query public https://api.llama.fi/hacks to aggregate historical exploit count, gross USD stolen, returned funds, and recency.",
+      "default": true
+    },
+    "enrichParentMetadata": {
+      "title": "Enrich Parent Protocols via Flagship Child",
+      "type": "boolean",
+      "description": "When auditing a DeFiLlama parent protocol (e.g. aave, uniswap, lido), fetch the flagship child protocol to populate audit links and category metadata.",
+      "default": true
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Maximum number of protocols audited concurrently.",
+      "default": 4,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "requestTimeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-HTTP/RPC request timeout in milliseconds.",
+      "default": 12000,
+      "minimum": 1000,
+      "maximum": 60000
+    }
+  },
+  "required": ["protocols"]
+}

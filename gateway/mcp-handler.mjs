@@ -1,5 +1,5 @@
 /**
- * Streamable-HTTP JSON-RPC 2.0 MCP Server exposing all 7 Enterprise Audit & Extraction tools.
+ * Streamable-HTTP JSON-RPC 2.0 MCP Server exposing all 8 Enterprise Audit, Extraction & DeFi Risk tools.
  *
  * Supported methods:
  *   - initialize
@@ -150,6 +150,36 @@ export const MCP_TOOLS = Object.freeze([
     },
     annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   },
+  {
+    name: 'audit_defi_protocol',
+    description:
+      'Institutional DeFi Protocol Risk & TVL Hygiene Monitor (Apify Actor #5). Queries public DeFiLlama TVL/7d/30d/HHI/hacks/audits plus optional live EVM RPC proxy/owner scan to output explainable protocolRiskScore (0–100, grade A+–F) and risk flags ($0.008/call).',
+    inputSchema: {
+      type: 'object',
+      required: ['slug'],
+      properties: {
+        slug: {
+          type: 'string',
+          description: 'DeFiLlama protocol slug (e.g. "aave", "uniswap", "lido", "curve-dex") or DeFiLlama protocol URL.',
+        },
+        contractAddress: {
+          type: 'string',
+          pattern: '^0x[a-fA-F0-9]{40}$',
+          description: 'Optional on-chain EVM contract address to verify via live RPC.',
+        },
+        contractChain: {
+          type: 'string',
+          enum: ['ethereum', 'base', 'arbitrum', 'bsc', 'optimism', 'polygon'],
+          default: 'ethereum',
+        },
+        checkOnChainContract: { type: 'boolean', default: true },
+        includeHacksFeed: { type: 'boolean', default: true },
+        enrichParentMetadata: { type: 'boolean', default: true },
+        requestTimeoutMs: { type: 'integer', minimum: 1000, maximum: 20000, default: 12000 },
+      },
+    },
+    annotations: { readOnlyHint: true, openWorldHint: true },
+  },
 ]);
 
 export const TOOL_PRICING_MAP = Object.freeze({
@@ -160,21 +190,22 @@ export const TOOL_PRICING_MAP = Object.freeze({
   audit_mcp_config: { pricing: PRICING.auditMcpConfig, endpoint: '/v1/audit/mcp-config', actor: 'mcp-guard-auditor' },
   extract_agent_markdown: { pricing: PRICING.extractMarkdown, endpoint: '/v1/extract/markdown', actor: 'web-to-agent-markdown' },
   erc8021_codec: { pricing: PRICING.erc8021Codec, endpoint: '/v1/erc8021/codec', actor: 'base-erc8021-codec' },
+  audit_defi_protocol: { pricing: PRICING.defiProtocol, endpoint: '/v1/audit/defi-protocol', actor: 'defi-protocol-risk-monitor' },
 });
 
 export function buildMcpDiscoveryCard({ publicProxyUrl = 'https://ourano.us/mcp?app=auditapi' } = {}) {
   return {
     name: 'apify-agentic-audit-mcp',
-    version: '2.0.0',
-    title: 'Enterprise Agentic Audit, Extraction & Security MCP Server',
+    version: '2.1.0',
+    title: 'Enterprise Agentic Audit, Extraction, Security & DeFi Risk MCP Server',
     description:
-      'Streamable-HTTP MCP Server exposing 7 enterprise AI-agent, security, Web-to-Markdown extraction, and Web3 ERC-8021 tools backed by 4 Apify PPE Actors.',
+      'Streamable-HTTP MCP Server exposing 8 enterprise AI-agent, security, Web-to-Markdown extraction, Web3 ERC-8021 & DeFi protocol risk tools backed by 5 Apify PPE Actors.',
     status: 'ok',
     protocolVersion: MCP_PROTOCOL_VERSIONS[0],
     supportedProtocolVersions: MCP_PROTOCOL_VERSIONS,
     serverInfo: {
       name: 'apify-agentic-audit-mcp',
-      version: '2.0.0',
+      version: '2.1.0',
     },
     endpoints: {
       mcp: `${publicProxyUrl}&p=/mcp`,
@@ -227,10 +258,10 @@ export async function handleMcpJsonRpcMessage(msg, { req, authorizeRequest, buil
           },
           serverInfo: {
             name: 'apify-agentic-audit-mcp',
-            version: '2.0.0',
+            version: '2.1.0',
           },
           instructions:
-            'Enterprise Agentic Audit, Web-to-Markdown Extraction, Zero-Log Secret Redaction, MCP001-MCP011 Config SARIF Auditing & Base ERC-8021 Codec MCP Server. Call tools/list to inspect all 7 tools.',
+            'Enterprise Agentic Audit, Web-to-Markdown Extraction, Zero-Log Secret Redaction, MCP001-MCP011 Config SARIF Auditing, Base ERC-8021 Codec & DeFi Protocol Risk Monitor MCP Server. Call tools/list to inspect all 8 tools.',
         },
       },
       headers: { 'MCP-Protocol-Version': negotiated },
