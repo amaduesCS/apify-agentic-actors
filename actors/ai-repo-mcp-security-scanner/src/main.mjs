@@ -50,7 +50,7 @@ function printHelp() {
   console.log(`GitHub / MCP Tool & Skill Hygiene Auditor (Apify Actor + Standalone CLI)
 
 Usage:
-  node src/main.mjs --targets https://github.com/Shah-Limon/vscode-secret-shield,https://github.com/Shah-Limon/agentmesh-oaw-studio
+  node src/main.mjs --targets https://github.com/amaduesCS/vscode-secret-shield,https://github.com/amaduesCS/agentmesh-oaw-studio
   node src/main.mjs --input ./input.json --out ./storage
 
 Options:

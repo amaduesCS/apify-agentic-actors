@@ -24,7 +24,7 @@ Zero-browser, zero-bloat **Node.js 22 ESM** Apify Actor built for **RAG pipeline
 
 ```bash
 node src/main.mjs \
-  --urls https://shah-limon.github.io/devcrypto-hub/,https://ourano.us/mcp \
+  --urls https://amaduescs.github.io/devcrypto-hub/,https://ourano.us/mcp \
   --max-tokens 16000 \
   --out ./storage
 ```
@@ -33,9 +33,9 @@ node src/main.mjs \
 
 ```json
 {
-  "inputUrl": "https://shah-limon.github.io/devcrypto-hub/",
-  "finalUrl": "https://shah-limon.github.io/devcrypto-hub/",
-  "canonicalUrl": "https://shah-limon.github.io/devcrypto-hub/",
+  "inputUrl": "https://amaduescs.github.io/devcrypto-hub/",
+  "finalUrl": "https://amaduescs.github.io/devcrypto-hub/",
+  "canonicalUrl": "https://amaduescs.github.io/devcrypto-hub/",
   "status": 200,
   "contentType": "text/html",
   "title": "DevCrypto & AI Efficiency Studio Hub",
@@ -52,8 +52,8 @@ node src/main.mjs \
       "tokenEstimate": 9,
       "text": "# DevCrypto & AI Efficiency Studio Hub",
       "excerpt": "# DevCrypto & AI Efficiency Studio Hub",
-      "sourceUrl": "https://shah-limon.github.io/devcrypto-hub/",
-      "fragmentUrl": "https://shah-limon.github.io/devcrypto-hub/#devcrypto-ai-efficiency-studio-hub"
+      "sourceUrl": "https://amaduescs.github.io/devcrypto-hub/",
+      "fragmentUrl": "https://amaduescs.github.io/devcrypto-hub/#devcrypto-ai-efficiency-studio-hub"
     }
   ],
   "metadata": {

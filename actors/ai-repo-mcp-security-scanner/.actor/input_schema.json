@@ -10,8 +10,8 @@
       "description": "List of public GitHub repository URLs (e.g. https://github.com/owner/repo) or direct SKILL.md / mcp.json / package.json URLs. Supports plain strings or Apify Request List objects { url }.",
       "editor": "requestListSources",
       "prefill": [
-        { "url": "https://github.com/Shah-Limon/vscode-secret-shield" },
-        { "url": "https://github.com/Shah-Limon/agentmesh-oaw-studio" }
+        { "url": "https://github.com/amaduesCS/vscode-secret-shield" },
+        { "url": "https://github.com/amaduesCS/agentmesh-oaw-studio" }
       ]
     },
     "maxConcurrency": {

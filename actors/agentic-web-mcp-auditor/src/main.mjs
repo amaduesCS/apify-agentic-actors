@@ -49,7 +49,7 @@ function printHelp() {
   console.log(`Agentic Web & MCP Readiness Auditor (Apify Actor + Standalone CLI)
 
 Usage:
-  node src/main.mjs --urls https://ourano.us/mcp,https://shah-limon.github.io/devcrypto-hub/agentmesh/
+  node src/main.mjs --urls https://ourano.us/mcp,https://amaduescs.github.io/devcrypto-hub/agentmesh/
   node src/main.mjs --input ./input.json --out ./storage
 
 Options:

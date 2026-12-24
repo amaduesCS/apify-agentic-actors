@@ -50,7 +50,7 @@ test('SSRF defense strictly blocks private IPs, loopback, link-local metadata, I
     await assert.rejects(() => assertSafePublicUrl(bad), /SSRF blocked/i, `assertSafePublicUrl must reject ${bad}`);
   }
 
-  assert.equal(isSafePublicUrl('https://shah-limon.github.io/devcrypto-hub/'), true);
+  assert.equal(isSafePublicUrl('https://amaduescs.github.io/devcrypto-hub/'), true);
   assert.equal(isSafePublicUrl('https://ourano.us/mcp'), true);
 });
 
@@ -139,7 +139,7 @@ test('extractHtmlMetadata extracts OpenGraph, Twitter Cards, canonical URL, and 
 <head>
   <title>Metadata Demo &amp; Test</title>
   <meta name="description" content="Concise page summary" />
-  <meta name="author" content="Shah-Limon" />
+  <meta name="author" content="amaduesCS" />
   <link rel="canonical" href="https://example.com/canonical-article" />
   <meta property="og:title" content="OG Title" />
   <meta property="og:type" content="article" />
@@ -156,7 +156,7 @@ test('extractHtmlMetadata extracts OpenGraph, Twitter Cards, canonical URL, and 
   assert.equal(meta.description, 'Concise page summary');
   assert.equal(meta.canonicalUrl, 'https://example.com/canonical-article');
   assert.equal(meta.lang, 'en');
-  assert.equal(meta.author, 'Shah-Limon');
+  assert.equal(meta.author, 'amaduesCS');
   assert.equal(meta.openGraph.title, 'OG Title');
   assert.equal(meta.openGraph.type, 'article');
   assert.equal(meta.twitter.card, 'summary_large_image');
@@ -237,12 +237,12 @@ test('extractPage handles mock HTTP HTML server cleanly (and blocks unsafe redir
   }
 });
 
-test('LIVE integration + Apify Dataset output: extracts https://shah-limon.github.io/devcrypto-hub/ and https://ourano.us/mcp', async () => {
+test('LIVE integration + Apify Dataset output: extracts https://amaduescs.github.io/devcrypto-hub/ and https://ourano.us/mcp', async () => {
   const tmpDir = await mkdtemp(path.join(os.tmpdir(), 'apify-web-to-md-test-'));
   try {
     const out = await runActor([
       '--urls',
-      'https://shah-limon.github.io/devcrypto-hub/,https://ourano.us/mcp',
+      'https://amaduescs.github.io/devcrypto-hub/,https://ourano.us/mcp',
       '--out',
       tmpDir,
       '--concurrency',
@@ -259,7 +259,7 @@ test('LIVE integration + Apify Dataset output: extracts https://shah-limon.githu
     assert.equal(out.summary.ppeBilling.estimatedTotalUsd, 0.02);
 
     const byUrl = new Map(out.results.map((r) => [r.inputUrl, r]));
-    const devHub = byUrl.get('https://shah-limon.github.io/devcrypto-hub/');
+    const devHub = byUrl.get('https://amaduescs.github.io/devcrypto-hub/');
     const ourano = byUrl.get('https://ourano.us/mcp');
 
     // Verify HTML page extraction
@@ -271,7 +271,7 @@ test('LIVE integration + Apify Dataset output: extracts https://shah-limon.githu
     assert.ok(devHub.tokenEstimate > 50, 'Expected non-zero token estimate');
     assert.ok(devHub.citations.length >= 5, 'Expected multiple citation anchors');
     assert.ok(devHub.metadata.openGraph.title, 'Expected OpenGraph metadata');
-    assert.equal(devHub.canonicalUrl, 'https://shah-limon.github.io/devcrypto-hub/');
+    assert.equal(devHub.canonicalUrl, 'https://amaduescs.github.io/devcrypto-hub/');
     assert.ok(devHub.outboundLinks.length >= 3, 'Expected canonical outbound links');
     for (const c of devHub.citations) {
       assert.equal(devHub.markdown.slice(c.startChar, c.endChar), c.text, `devcrypto-hub offset mismatch on ${c.id}`);

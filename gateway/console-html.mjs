@@ -113,7 +113,7 @@ export function renderConsoleHtml({ freeLimitPerHour = 12 } = {}) {
         <a id="link-openapi" class="btn-link" href="/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1</a>
         <a id="link-mcp" class="btn-link" href="/mcp" target="_blank" rel="noopener">MCP Manifest</a>
         <a id="link-health" class="btn-link" href="/health" target="_blank" rel="noopener">Health JSON</a>
-        <a class="btn-link" href="https://github.com/Shah-Limon/apify-agentic-actors" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn-link" href="https://github.com/amaduesCS/apify-agentic-actors" target="_blank" rel="noopener">GitHub Repo</a>
       </div>
     </header>
 
@@ -207,7 +207,7 @@ export function renderConsoleHtml({ freeLimitPerHour = 12 } = {}) {
 
           <div id="fields-extract-markdown" style="display:none">
             <label for="md-url">Public URL to Convert into LLM Markdown + Citations</label>
-            <input id="md-url" type="text" value="https://shah-limon.github.io/devcrypto-hub/" />
+            <input id="md-url" type="text" value="https://amaduescs.github.io/devcrypto-hub/" />
             <div class="row">
               <div>
                 <label for="md-tokens">Max Tokens (0 = unlimited)</label>
@@ -339,7 +339,7 @@ export function renderConsoleHtml({ freeLimitPerHour = 12 } = {}) {
 
           <div id="fields-mcp-hygiene" style="display:none">
             <label for="mcp-url">Public GitHub Repo or SKILL.md / mcp.json URL</label>
-            <input id="mcp-url" type="text" value="https://github.com/Shah-Limon/vscode-secret-shield" />
+            <input id="mcp-url" type="text" value="https://github.com/amaduesCS/vscode-secret-shield" />
             <div class="row">
               <div>
                 <label for="mcp-maxfiles">Max Files Scanned</label>

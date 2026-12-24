@@ -48,8 +48,8 @@ export function buildOpenApiSpec({
         'Supports RapidAPI subscriptions (`X-RapidAPI-Key`), direct API keys (`X-API-Key`), zero-KYC x402 v2 dual-chain USDC micro-payments (`X-PAYMENT-TX` on Base Mainnet or Solana Mainnet), and a rate-limited free evaluation tier.',
       ].join('\n'),
       contact: {
-        name: 'Shah-Limon Apify Agentic Suite',
-        url: 'https://github.com/Shah-Limon/apify-agentic-actors',
+        name: 'amaduesCS Apify Agentic Suite',
+        url: 'https://github.com/amaduesCS/apify-agentic-actors',
       },
       license: {
         name: 'MIT',
@@ -141,7 +141,7 @@ export function buildOpenApiSpec({
           properties: {
             url: {
               type: 'string',
-              example: 'https://github.com/Shah-Limon/vscode-secret-shield',
+              example: 'https://github.com/amaduesCS/vscode-secret-shield',
             },
             maxFilesPerRepo: { type: 'integer', minimum: 5, maximum: 40, default: 24 },
             includePii: { type: 'boolean', default: false },
@@ -212,7 +212,7 @@ export function buildOpenApiSpec({
               type: 'string',
               format: 'uri',
               description: 'Public HTTP(S) URL to convert into clean LLM-ready Markdown + Citation JSON (SSRF protected).',
-              example: 'https://shah-limon.github.io/devcrypto-hub/',
+              example: 'https://amaduescs.github.io/devcrypto-hub/',
             },
             maxTokens: {
               type: 'integer',

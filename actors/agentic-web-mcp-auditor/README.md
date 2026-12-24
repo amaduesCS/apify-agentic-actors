@@ -37,7 +37,7 @@ Every output record also includes a prioritized **`recommendations`** array with
 {
   "startUrls": [
     { "url": "https://ourano.us/mcp" },
-    { "url": "https://shah-limon.github.io/devcrypto-hub/agentmesh/" }
+    { "url": "https://amaduescs.github.io/devcrypto-hub/agentmesh/" }
   ],
   "maxConcurrency": 5,
   "requestTimeoutMs": 10000,
@@ -50,7 +50,7 @@ Every output record also includes a prioritized **`recommendations`** array with
 
 ```bash
 node src/main.mjs \
-  --urls https://ourano.us/mcp,https://shah-limon.github.io/devcrypto-hub/agentmesh/ \
+  --urls https://ourano.us/mcp,https://amaduescs.github.io/devcrypto-hub/agentmesh/ \
   --out ./storage
 
 # Inspect generated Apify Dataset JSON files:

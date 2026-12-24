@@ -221,12 +221,12 @@ test('auditDomain catches soft-404 SPAs and blocked AI crawlers cleanly', async 
   }
 });
 
-test('LIVE integration + Apify Dataset output: audits shah-limon.github.io/devcrypto-hub/agentmesh/ and ourano.us/mcp', async () => {
+test('LIVE integration + Apify Dataset output: audits amaduescs.github.io/devcrypto-hub/agentmesh/ and ourano.us/mcp', async () => {
   const tmpDir = await mkdtemp(path.join(os.tmpdir(), 'apify-auditor-test-'));
   try {
     const out = await runActor([
       '--urls',
-      'https://shah-limon.github.io/devcrypto-hub/agentmesh/,https://ourano.us/mcp',
+      'https://amaduescs.github.io/devcrypto-hub/agentmesh/,https://ourano.us/mcp',
       '--out',
       tmpDir,
       '--concurrency',
@@ -241,7 +241,7 @@ test('LIVE integration + Apify Dataset output: audits shah-limon.github.io/devcr
     assert.equal(out.summary.ppeBilling.estimatedTotalUsd, 0.01);
 
     const byUrl = new Map(out.results.map((r) => [r.inputUrl, r]));
-    const agentMesh = byUrl.get('https://shah-limon.github.io/devcrypto-hub/agentmesh/');
+    const agentMesh = byUrl.get('https://amaduescs.github.io/devcrypto-hub/agentmesh/');
     const ourano = byUrl.get('https://ourano.us/mcp');
 
     assert.ok(agentMesh, 'agentmesh audit record must exist');

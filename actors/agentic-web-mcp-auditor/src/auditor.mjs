@@ -102,7 +102,7 @@ export async function auditDomain(
   const finalParsed = new URL(targetProbe.finalUrl || inputUrl);
   const origin = finalParsed.origin;
 
-  // Detect subpath root (e.g., https://shah-limon.github.io/devcrypto-hub/agentmesh/)
+  // Detect subpath root (e.g., https://amaduescs.github.io/devcrypto-hub/agentmesh/)
   const bases = [];
   const hasSubpathDir = probeSubpath && finalParsed.pathname !== '/' && finalParsed.pathname.endsWith('/');
   if (hasSubpathDir) {

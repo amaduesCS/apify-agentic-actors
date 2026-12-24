@@ -9,7 +9,7 @@ This repository is 100% ready for listing on the **Official MCP Registry**, **Gl
 - **Interactive Try-It Console (9 Tabs)**: `https://ourano.us/mcp?app=auditapi`
 - **OpenAPI 3.1.0 Spec (`10` paths)**: `https://ourano.us/mcp?app=auditapi&p=/openapi.json`
 - **Health Telemetry**: `https://ourano.us/mcp?app=auditapi&p=/health`
-- **GitHub Repository**: `https://github.com/Shah-Limon/apify-agentic-actors`
+- **GitHub Repository**: `https://github.com/amaduesCS/apify-agentic-actors`
 - **License**: `MIT` ([LICENSE](./LICENSE))
 - **Manifests Included**: [`server.json`](./server.json), [`glama.json`](./glama.json), [`smithery.yaml`](./smithery.yaml), [`gateway/Dockerfile`](./gateway/Dockerfile)
 
@@ -36,7 +36,7 @@ This repository is 100% ready for listing on the **Official MCP Registry**, **Gl
 # Install official publisher CLI (macOS / Linux)
 brew install mcp-publisher
 
-# Authenticate via GitHub OAuth for io.github.shah-limon/* namespace
+# Authenticate via GitHub OAuth for io.github.amaduescs/* namespace
 mcp-publisher login github
 
 # Validate & publish server.json from repository root
@@ -48,13 +48,13 @@ mcp-publisher publish
 
 ## 2. Glama.ai (`https://glama.ai/mcp/servers`)
 
-Repository root includes [`glama.json`](./glama.json) claiming maintainer `Shah-Limon` and [`gateway/Dockerfile`](./gateway/Dockerfile) for automated inspection.
+Repository root includes [`glama.json`](./glama.json) claiming maintainer `amaduesCS` and [`gateway/Dockerfile`](./gateway/Dockerfile) for automated inspection.
 
 **Submit URL**: `https://glama.ai/mcp/servers/new` (or open Glama MCP directory -> **Add Server**)
 
 | Field | Copy-Paste Value |
 | :--- | :--- |
-| **GitHub Repository URL** | `https://github.com/Shah-Limon/apify-agentic-actors` |
+| **GitHub Repository URL** | `https://github.com/amaduesCS/apify-agentic-actors` |
 | **Server Name** | `Agentic Audit, Extraction, MCP Security & DeFi Risk Server` |
 | **Transport** | `Streamable HTTP` |
 | **Remote Endpoint** | `https://ourano.us/mcp?app=auditapi&p=/mcp` |
@@ -72,8 +72,8 @@ Repository root includes [`smithery.yaml`](./smithery.yaml) (`runtime: "containe
 
 | Field | Copy-Paste Value |
 | :--- | :--- |
-| **Qualified Name** | `@Shah-Limon/apify-agentic-actors` |
-| **Repository URL** | `https://github.com/Shah-Limon/apify-agentic-actors` |
+| **Qualified Name** | `@amaduesCS/apify-agentic-actors` |
+| **Repository URL** | `https://github.com/amaduesCS/apify-agentic-actors` |
 | **Hosting Mode** | `Remote URL` (or Smithery Container via `smithery.yaml`) |
 | **Remote MCP URL** | `https://ourano.us/mcp?app=auditapi&p=/mcp` |
 | **Homepage** | `https://ourano.us/mcp?app=auditapi` |
@@ -88,7 +88,7 @@ Repository root includes [`smithery.yaml`](./smithery.yaml) (`runtime: "containe
 | Field | Copy-Paste Value |
 | :--- | :--- |
 | **Server Name** | `Apify Agentic Audit, Security & DeFi Risk MCP Server` |
-| **URL / GitHub** | `https://github.com/Shah-Limon/apify-agentic-actors` |
+| **URL / GitHub** | `https://github.com/amaduesCS/apify-agentic-actors` |
 | **Hosted Remote MCP URL** | `https://ourano.us/mcp?app=auditapi&p=/mcp` |
 | **Category** | `Security & Auditing / Web Data / Finance & Web3` |
 | **Summary** | `Open-source (MIT) Node.js 22 Streamable-HTTP MCP server with 8 read-only tools: audit_agentic_web, extract_agent_markdown, redact_secrets (zero-log), audit_mcp_config (SARIF 2.1.0), audit_github_mcp_hygiene, scan_evm_contract, erc8021_codec, and audit_defi_protocol (DeFiLlama TVL/HHI/hacks + EVM RPC). Free hourly tier + optional x402 USDC / API key rails.` |
@@ -99,12 +99,12 @@ Repository root includes [`smithery.yaml`](./smithery.yaml) (`runtime: "containe
 
 **Target Repo**: `https://github.com/punkpeye/awesome-mcp-servers`  
 **Target Section**: `### 🔒 Security` (or `### 🔎 Search & Data Extraction`)  
-**PR Title**: `Add Shah-Limon/apify-agentic-actors (8-tool Agentic Audit, MCP Security, Markdown & DeFi Risk MCP Server)`
+**PR Title**: `Add amaduesCS/apify-agentic-actors (8-tool Agentic Audit, MCP Security, Markdown & DeFi Risk MCP Server)`
 
 **Exact Markdown Line to Add (Alphabetical Order)**:
 
 ```markdown
-- [Shah-Limon/apify-agentic-actors](https://github.com/Shah-Limon/apify-agentic-actors) 📇 ☁️ - Open-source Streamable-HTTP MCP server (`https://ourano.us/mcp?app=auditapi&p=/mcp`) exposing 8 defensive & intelligence tools: AI Agent/`llms.txt`/MCP readiness audits, zero-log secret redaction, `MCP001–MCP011` SARIF config auditing, GitHub/`SKILL.md` hygiene, Web-to-Agent citation Markdown extraction, multi-chain EVM bytecode scanning, Base ERC-8021 codec, and DeFi protocol TVL/hack risk monitoring.
+- [amaduesCS/apify-agentic-actors](https://github.com/amaduesCS/apify-agentic-actors) 📇 ☁️ - Open-source Streamable-HTTP MCP server (`https://ourano.us/mcp?app=auditapi&p=/mcp`) exposing 8 defensive & intelligence tools: AI Agent/`llms.txt`/MCP readiness audits, zero-log secret redaction, `MCP001–MCP011` SARIF config auditing, GitHub/`SKILL.md` hygiene, Web-to-Agent citation Markdown extraction, multi-chain EVM bytecode scanning, Base ERC-8021 codec, and DeFi protocol TVL/hack risk monitoring.
 ```
 
 **PR Description**:
@@ -112,7 +112,7 @@ Repository root includes [`smithery.yaml`](./smithery.yaml) (`runtime: "containe
 ```markdown
 ### New MCP Server Submission
 
-- **Repository**: https://github.com/Shah-Limon/apify-agentic-actors
+- **Repository**: https://github.com/amaduesCS/apify-agentic-actors
 - **License**: MIT (`LICENSE` at root)
 - **Protocol**: Streamable HTTP (`POST https://ourano.us/mcp?app=auditapi&p=/mcp`, MCP `2025-06-18` / `2025-03-26` / `2024-11-05`)
 - **Registry Manifests**: `server.json`, `glama.json`, `smithery.yaml`, OpenAPI 3.1.0 (`/openapi.json`)

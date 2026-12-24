@@ -109,14 +109,14 @@ jobs:
 });
 
 test('parseAuditTarget parses GitHub repos, blob URLs, direct URLs, and blocks SSRF targets', () => {
-  const repo1 = parseAuditTarget('https://github.com/Shah-Limon/vscode-secret-shield');
+  const repo1 = parseAuditTarget('https://github.com/amaduesCS/vscode-secret-shield');
   assert.equal(repo1.kind, 'github_repo');
-  assert.equal(repo1.owner, 'Shah-Limon');
+  assert.equal(repo1.owner, 'amaduesCS');
   assert.equal(repo1.repo, 'vscode-secret-shield');
 
-  const repo2 = parseAuditTarget('Shah-Limon/agentmesh-oaw-studio');
+  const repo2 = parseAuditTarget('amaduesCS/agentmesh-oaw-studio');
   assert.equal(repo2.kind, 'github_repo');
-  assert.equal(repo2.inputTarget, 'https://github.com/Shah-Limon/agentmesh-oaw-studio');
+  assert.equal(repo2.inputTarget, 'https://github.com/amaduesCS/agentmesh-oaw-studio');
 
   const blob = parseAuditTarget('https://github.com/owner/repo/blob/main/SKILL.md');
   assert.equal(blob.kind, 'direct_url');
@@ -266,12 +266,12 @@ test('auditTarget scores clean mock repo at 100/100 and risky mock repo as criti
   }
 });
 
-test('LIVE integration + Apify Dataset output: audits Shah-Limon/vscode-secret-shield and Shah-Limon/agentmesh-oaw-studio', async () => {
+test('LIVE integration + Apify Dataset output: audits amaduesCS/vscode-secret-shield and amaduesCS/agentmesh-oaw-studio', async () => {
   const tmpDir = await mkdtemp(path.join(os.tmpdir(), 'apify-mcp-hygiene-test-'));
   try {
     const out = await runActor([
       '--targets',
-      'https://github.com/Shah-Limon/vscode-secret-shield,https://github.com/Shah-Limon/agentmesh-oaw-studio',
+      'https://github.com/amaduesCS/vscode-secret-shield,https://github.com/amaduesCS/agentmesh-oaw-studio',
       '--out',
       tmpDir,
       '--concurrency',
@@ -286,17 +286,17 @@ test('LIVE integration + Apify Dataset output: audits Shah-Limon/vscode-secret-s
     assert.equal(out.summary.ppeBilling.estimatedTotalUsd, 0.012);
 
     const byRepo = new Map(out.results.map((r) => [r.repository, r]));
-    const secretShield = byRepo.get('Shah-Limon/vscode-secret-shield');
-    const agentMesh = byRepo.get('Shah-Limon/agentmesh-oaw-studio');
+    const secretShield = byRepo.get('amaduesCS/vscode-secret-shield');
+    const agentMesh = byRepo.get('amaduesCS/agentmesh-oaw-studio');
 
-    assert.ok(secretShield, 'Shah-Limon/vscode-secret-shield audit record must exist');
+    assert.ok(secretShield, 'amaduesCS/vscode-secret-shield audit record must exist');
     assert.equal(secretShield.targetType, 'github_repo');
     assert.ok(secretShield.summary.filesScanned >= 3, `Expected >=3 files scanned, got ${secretShield.summary.filesScanned}`);
     assert.ok(secretShield.hygieneScore >= 0 && secretShield.hygieneScore <= 100);
     assert.ok(Array.isArray(secretShield.remediationChecklist));
     assert.equal(secretShield.summary.hasLicense, true, 'vscode-secret-shield has a LICENSE file');
 
-    assert.ok(agentMesh, 'Shah-Limon/agentmesh-oaw-studio audit record must exist');
+    assert.ok(agentMesh, 'amaduesCS/agentmesh-oaw-studio audit record must exist');
     assert.equal(agentMesh.targetType, 'github_repo');
     assert.ok(agentMesh.summary.filesScanned >= 3, `Expected >=3 files scanned, got ${agentMesh.summary.filesScanned}`);
     assert.ok(agentMesh.hygieneScore >= 0 && agentMesh.hygieneScore <= 100);

@@ -33,7 +33,7 @@ Every record includes a prioritized **`remediationChecklist`** with exact `prior
 
 ```bash
 node src/main.mjs \
-  --targets https://github.com/Shah-Limon/vscode-secret-shield,https://github.com/Shah-Limon/agentmesh-oaw-studio \
+  --targets https://github.com/amaduesCS/vscode-secret-shield,https://github.com/amaduesCS/agentmesh-oaw-studio \
   --out ./storage
 ```
 

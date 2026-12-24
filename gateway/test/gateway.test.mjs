@@ -129,7 +129,7 @@ test('Gateway serves /health, / console HTML, OpenAPI 3.1 /openapi.json, /mcp di
     const r2 = await fetch(`${baseUrl}/v1/extract/markdown`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: 'https://shah-limon.github.io/devcrypto-hub/' }),
+      body: JSON.stringify({ url: 'https://amaduescs.github.io/devcrypto-hub/' }),
     });
     assert.equal(r2.status, 200);
     assert.equal(r2.headers.get('x-ratelimit-remaining'), '0');
@@ -141,7 +141,7 @@ test('Gateway serves /health, / console HTML, OpenAPI 3.1 /openapi.json, /mcp di
     const r3 = await fetch(`${baseUrl}/v1/audit/mcp-hygiene`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: 'https://github.com/Shah-Limon/vscode-secret-shield' }),
+      body: JSON.stringify({ url: 'https://github.com/amaduesCS/vscode-secret-shield' }),
     });
     assert.equal(r3.status, 402);
     assert.ok(r3.headers.get('payment-required'));
@@ -174,7 +174,7 @@ test('Gateway serves /health, / console HTML, OpenAPI 3.1 /openapi.json, /mcp di
     const rApiKey = await fetch(`${baseUrl}/v1/audit/mcp-hygiene`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-API-Key': 'demo-valid-key-123' },
-      body: JSON.stringify({ url: 'https://github.com/Shah-Limon/vscode-secret-shield' }),
+      body: JSON.stringify({ url: 'https://github.com/amaduesCS/vscode-secret-shield' }),
     });
     assert.equal(rApiKey.status, 200);
     assert.equal((await rApiKey.json()).tier, 'api-key');
@@ -420,10 +420,10 @@ test('Real engines: /v1/redact/secrets (zero-log), /v1/audit/mcp-config (MCP001-
     const mcpToolInvocations = [
       { name: 'audit_agentic_web', arguments: { url: 'https://ourano.us/mcp' } },
       { name: 'scan_evm_contract', arguments: { chain: 'bsc-testnet', address: '0xbD875FBC6048461f703691793049Da082CeF9e78' } },
-      { name: 'audit_github_mcp_hygiene', arguments: { url: 'https://github.com/Shah-Limon/vscode-secret-shield' } },
+      { name: 'audit_github_mcp_hygiene', arguments: { url: 'https://github.com/amaduesCS/vscode-secret-shield' } },
       { name: 'redact_secrets', arguments: { text: 'Email ops@example.com from 10.1.2.3' } },
       { name: 'audit_mcp_config', arguments: { filename: 'mcp.json', content: riskyMcpJson } },
-      { name: 'extract_agent_markdown', arguments: { url: 'https://shah-limon.github.io/devcrypto-hub/' } },
+      { name: 'extract_agent_markdown', arguments: { url: 'https://amaduescs.github.io/devcrypto-hub/' } },
       { name: 'erc8021_codec', arguments: { action: 'encode', codes: ['bc_base8021'] } },
       { name: 'audit_defi_protocol', arguments: { slug: 'aave' } },
     ];

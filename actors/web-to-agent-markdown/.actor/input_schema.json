@@ -10,7 +10,7 @@
       "description": "List of public HTTP(S) URLs to extract (supports Apify Request List objects { url } or plain URL strings). Private/loopback/metadata IPs are strictly blocked.",
       "editor": "requestListSources",
       "prefill": [
-        { "url": "https://shah-limon.github.io/devcrypto-hub/" },
+        { "url": "https://amaduescs.github.io/devcrypto-hub/" },
         { "url": "https://ourano.us/mcp" }
       ]
     },

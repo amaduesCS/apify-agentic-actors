@@ -58,7 +58,7 @@ function printHelp() {
   console.log(`Web-to-Agent Citation JSON & Structured Markdown Extractor (Apify Actor + Standalone CLI)
 
 Usage:
-  node src/main.mjs --urls https://shah-limon.github.io/devcrypto-hub/,https://ourano.us/mcp
+  node src/main.mjs --urls https://amaduescs.github.io/devcrypto-hub/,https://ourano.us/mcp
   node src/main.mjs --input ./input.json --out ./storage
 
 Options:

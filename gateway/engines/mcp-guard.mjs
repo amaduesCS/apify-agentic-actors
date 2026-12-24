@@ -1513,7 +1513,7 @@ export function buildSarifReport(scanResult, meta = {}) {
         tool: {
           driver: {
             name: 'MCP Guard AI',
-            informationUri: 'https://github.com/Shah-Limon/vscode-mcp-guard',
+            informationUri: 'https://github.com/amaduesCS/vscode-mcp-guard',
             version: meta.version || '1.0.0',
             rules,
           },

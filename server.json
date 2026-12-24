@@ -1,12 +1,12 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.shah-limon/apify-agentic-actors",
+  "name": "io.github.amaduescs/apify-agentic-actors",
   "title": "Agentic Audit, Web-to-Markdown, MCP Security & DeFi Risk MCP Server",
   "description": "8-tool AI Agent, MCP security, Web-to-Markdown, EVM & DeFi protocol risk audit MCP server.",
   "version": "2.1.0",
   "websiteUrl": "https://ourano.us/mcp?app=auditapi",
   "repository": {
-    "url": "https://github.com/Shah-Limon/apify-agentic-actors",
+    "url": "https://github.com/amaduesCS/apify-agentic-actors",
     "source": "github"
   },
   "remotes": [

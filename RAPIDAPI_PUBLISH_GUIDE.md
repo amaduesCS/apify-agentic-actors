@@ -113,5 +113,5 @@ curl -sS -X POST "https://ourano.us/mcp?app=auditapi&p=/v1/audit/evm-surface" \
 # Live Audit #3 — GitHub / MCP Skill Hygiene Auditor
 curl -sS -X POST "https://ourano.us/mcp?app=auditapi&p=/v1/audit/mcp-hygiene" \
   -H "Content-Type: application/json" \
-  -d '{"url":"https://github.com/Shah-Limon/vscode-secret-shield"}'
+  -d '{"url":"https://github.com/amaduesCS/vscode-secret-shield"}'
 ```
