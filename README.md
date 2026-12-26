@@ -1,5 +1,7 @@
 # Apify Store Passive-USD Actors & Enterprise Audit + MCP Gateway Suite (`v2.1.0`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-amaduescs-apify-agentic-actors-7392cd03/badge.svg)](https://www.tensorblock.co/mcp/servers/github-amaduescs-apify-agentic-actors-7392cd03)
+
 Five production-grade, zero-bloat **Node.js 22 ESM** Apify Actors designed for recurring **Pay-Per-Event (PPE)** USD monetization on the Apify Store—plus a live **8-Endpoint Enterprise REST API + Streamable-HTTP MCP Server (`POST /mcp`, 8 tools) + OpenAPI 3.1 (`10` paths) + x402 USDC Gateway**.
 
 ## Actors Included (5 Zero-Browser PPE Actors)
